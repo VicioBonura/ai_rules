@@ -1,0 +1,61 @@
+---
+description: Commenti e documentazione
+globs: 
+alwaysApply: false
+---
+# Regole per la creazione di commenti e documentazione nel progetto
+
+## Lingua
+In questo progetto ogni commento deve essere scritto in lingua italiana
+
+## Registro linguistico
+per commenti e documentazione si deve usare un registro impersonale, parlando al tempo presente o infinito e alla terza persona singolare.
+
+## Tipi di commento
+
+### Intestazione file
+i file PHP o JS devono avere un'intestazione in formato PHPDoc o JSDoc, in modalità 'block tags', che riporti la descrizione del contenuto del file e le informazioni principali necessarie.
+
+#### JS
+per i file Javascript, nell'intestazione deve essere presente: 
+
+```
+<descrizione-discorsiva>
+@author Vincenzo Bonura
+@date <data-di-creazione>
+@update <data-di-aggiornamento>
+@version x.x.x (partendo da 0.1.0)
+```
+
+#### PHP
+per i file php, nell'intestazione deve essere presente:
+
+```
+<descrizione-discorsiva>
+@category    Droplet
+@package     <nome-modulo>
+@author      Vincenzo Bonura
+@date <data-di-creazione>
+@update <data-di-aggiornamento>
+@version x.x.x (partendo da 0.1.0)
+```
+
+### Funzioni
+ogni funzione deve essere preceduta da un commento in formato PHPDoc o JSDoc (dipendentemente dal linguaggio in cui è scritta la funzione) in modalità 'block tags' cone le informazioni necessarie.
+
+#### JS
+```
+<descrizione>
+@param <type> <nome-variabile>
+@returns <type> <nome-variabile>
+```
+
+#### PHP
+```
+<descrizione>
+@param <type> <nome-variabile>
+@return <type> <nome-variabile>
+```
+
+### Altri commenti
+sono possibili commenti in single-line per descrivere alcuni passaggi specifici, con l'attenzione a limitarli solo agli statement particolarmente importanti o poco comprensibili.

@@ -1,0 +1,159 @@
+---
+description: after performing code cleanup
+globs: 
+alwaysApply: false
+---
+# Template Checklist Pulizia Modulo
+
+**Modulo**: `[NOME_MODULO]`
+**Data**: `[DATA]`
+**Developer**: `[NOME]`
+**Tempo stimato**: `[ORE]`
+
+## 📋 PRE-ANALISI
+
+### Struttura Modulo
+- [ ] Catalogati tutti i file presenti
+- [ ] Identificate cartelle vuote
+- [ ] Verificati template e layout utilizzati
+- [ ] Controllate dipendenze in configurazioni
+
+**Note**: _[Annotazioni sulla struttura]_
+
+---
+
+## 🧹 ELIMINAZIONE DEBUG
+
+### Ricerca Completata
+- [ ] `error_log()` - Trovati: `[N]` | Rimossi: `[N]`
+- [ ] `var_dump()` / `print_r()` - Trovati: `[N]` | Rimossi: `[N]`
+- [ ] `die()` / `exit()` - Trovati: `[N]` | Rimossi: `[N]`
+- [ ] Commenti `TODO/FIXME/DEBUG` - Trovati: `[N]` | Rimossi: `[N]`
+
+**File modificati**:
+- `[file1.php]` - [descrizione modifiche]
+- `[file2.php]` - [descrizione modifiche]
+
+---
+
+## ♻️ ELIMINAZIONE DUPLICAZIONI
+
+### Duplicazioni Identificate
+- [ ] **Metodi duplicati**: `[metodo1]` in `[classe1, classe2]`
+- [ ] **Logica di calcolo**: `[descrizione]`
+- [ ] **Collection processing**: `[descrizione]`
+- [ ] **Validation logic**: `[descrizione]`
+
+### Refactoring Applicato
+- [ ] Creato metodo comune: `[nomeMetodo()]`
+- [ ] Estratta classe utility: `[NomeClasse]`
+- [ ] Unificati algoritmi: `[descrizione]`
+
+**Righe di codice salvate**: `[N]` (da `[PRIMA]` a `[DOPO]`)
+
+---
+
+## 🗑️ RIMOZIONE FILE OBSOLETI
+
+### File Rimossi
+- [ ] `[file1]` - Template non referenziato
+- [ ] `[file2]` - JavaScript non utilizzato
+- [ ] `[file3]` - Classe obsoleta
+
+### Cartelle Rimosse
+- [ ] `[cartella1/]` - Vuota
+- [ ] `[cartella2/]` - Solo file esempio
+- [ ] `[cartella3/]` - Backup temporaneo
+
+**Spazio liberato**: `[KB/MB]`
+
+---
+
+## 🚀 OTTIMIZZAZIONI PERFORMANCE
+
+### Implementate
+- [ ] **Collection cloning** per export
+- [ ] **Lazy loading** per calcoli: `[descrizione]`
+- [ ] **Caching** risultati: `[descrizione]`
+- [ ] **Batch processing**: `[descrizione]`
+
+### Database Optimization
+- [ ] Risolte N+1 query in: `[metodo/classe]`
+- [ ] Ottimizzati join in: `[metodo/classe]`
+- [ ] Ridotti attributi caricati in: `[metodo/classe]`
+
+---
+
+## 📋 CONTROLLI QUALITÀ
+
+### Sintassi e Standard
+- [ ] **Sintassi PHP**: Tutti i file `✓ No syntax errors`
+- [ ] **PSR Standards**: Verificato
+- [ ] **Code Quality**: Complexity < 10, Methods < 50 righe
+
+### Security
+- [ ] **Output escaping**: Verificato nelle template
+- [ ] **Input validation**: Verificato nei controller
+- [ ] **SQL injection**: Prevenzione verificata
+
+---
+
+## 📚 DOCUMENTAZIONE
+
+### Aggiornata
+- [ ] **PHPDoc**: Tutti i metodi documentati
+- [ ] **README.md**: Struttura e ottimizzazioni documentate
+- [ ] **Code comments**: Logica complessa commentata
+- [ ] **Changelog**: Modifiche registrate
+
+---
+
+## ✅ VERIFICA FINALE
+
+### Test Funzionali
+- [ ] **Modulo carica correttamente**
+- [ ] **Funzionalità principali operative**
+- [ ] **Export funziona**
+- [ ] **Performance accettabili**
+
+### Metriche Post-Pulizia
+- **File totali**: `[PRIMA]` → `[DOPO]`
+- **Righe di codice**: `[PRIMA]` → `[DOPO]` (`-[%]%`)
+- **Cartelle**: `[PRIMA]` → `[DOPO]`
+- **Dimensione**: `[KB PRIMA]` → `[KB DOPO]` (`-[%]%`)
+
+---
+
+## 🎯 RISULTATI OTTENUTI
+
+### Benefits Quantificabili
+- ✅ **Codebase size**: Ridotta del `[%]%`
+- ✅ **Debug code**: Rimosso completamente
+- ✅ **Code duplication**: Ridotta del `[%]%`
+- ✅ **Technical debt**: Significativamente ridotto
+
+### Benefits Qualitativi
+- ✅ **Maintainability**: Aumentata
+- ✅ **Readability**: Migliorata
+- ✅ **Performance**: Ottimizzate
+- ✅ **Security**: Verificata
+
+---
+
+## 📝 NOTE FINALI
+
+**Problemi riscontrati**:
+- `[problema1]` - Risolto: `[soluzione]`
+- `[problema2]` - Risolto: `[soluzione]`
+
+**Raccomandazioni future**:
+- `[raccomandazione1]`
+- `[raccomandazione2]`
+
+**Tempo effettivo**: `[ORE]` (vs `[ORE]` stimato)
+
+---
+
+**✅ MODULO PRONTO PER NUOVI SVILUPPI**
+
+*Firma*: `[NOME_DEVELOPER]` | *Data completamento*: `[DATA_FINE]` 

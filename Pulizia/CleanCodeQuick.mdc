@@ -1,0 +1,85 @@
+---
+description: code cleanup after development
+globs: 
+alwaysApply: false
+---
+# Cursor Rule: Pulizia e Ottimizzazione Moduli Magento 2
+
+**Nota: Per guida dettagliata vedi @cleanCodeDetailed**  
+
+## Quando Applicare
+Prima di implementare nuove funzionalità, dopo merge di feature branch, prima di release.
+
+## Processo Standard
+
+### 1. ANALISI STRUTTURA
+- Esplorare con `find [PATH] -type f|d | sort`
+- Catalogare file, identificare cartelle vuote
+- Verificare template/layout utilizzati
+
+### 2. RIMOZIONE DEBUG
+```bash
+# Cercare: error_log, var_dump, print_r, die, exit, TODO, FIXME
+grep -r "error_log\|var_dump\|print_r" --include="*.php" [PATH]
+```
+- Rimuovere o sostituire con `// Log silenzioso per produzione`
+
+### 3. ELIMINAZIONE DUPLICAZIONI
+- Identificare metodi identici/simili
+- Creare metodi comuni protected/private
+- Esempio: unificare `getData()` e `getAllDataForExport()` con metodo `processItems()`
+
+### 4. RIMOZIONE FILE OBSOLETI
+- Template non referenziati nei layout
+- CSS/JS non utilizzati
+- Classi/Controller non chiamati
+- Cartelle vuote: `find . -type d -empty`
+
+### 5. OTTIMIZZAZIONI PERFORMANCE
+- Collection cloning per export
+- Lazy loading calcoli pesanti
+- Batch processing per grandi dataset
+- Ottimizzare query N+1
+
+### 6. CONTROLLI QUALITÀ
+```bash
+# Sintassi PHP
+find [PATH] -name "*.php" -exec php -l {} \;
+```
+- Cyclomatic complexity < 10
+- Method length < 50 righe
+- Security: escape output, validazione input
+
+### 7. DOCUMENTAZIONE
+- PHPDoc completo
+- README.md con struttura e ottimizzazioni
+- Commentare logica complessa
+
+### 8. CHECKLIST FINALE
+- [ ] Debug rimosso
+- [ ] Sintassi corretta
+- [ ] Duplicazioni eliminate
+- [ ] File obsoleti rimossi
+- [ ] Performance ottimizzate
+- [ ] Documentazione aggiornata
+
+## Output Atteso
+- Codebase ridotta 15-30%
+- Performance migliorate
+- Maintainability aumentata
+- Technical debt ridotto
+
+## Comandi Utili
+```bash
+# Debug search
+grep -r "error_log\|var_dump\|print_r" --include="*.php" .
+
+# Empty dirs
+find . -type d -empty
+
+# Lines count
+find . -name "*.php" | xargs wc -l | sort -n
+```
+
+**Tempo stimato**: 1-8 ore in base alla dimensione del modulo
+**ROI**: Investimento che si ripaga rapidamente in manutenibilità 

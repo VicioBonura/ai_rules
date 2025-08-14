@@ -1,0 +1,36 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Cursor Rules
+
+## CSS Cleanup Command
+
+### @cleanCSS [directoryPath]
+
+**Description:**  
+Analyzes and cleans CSS/LESS files by removing unused selectors, variables, and rules.
+
+**Usage:**
+- `@cleanCSS` - Analyzes all CSS files in the current project
+- `@cleanCSS path/to/css` - Analyzes CSS files in the specified directory
+
+**Actions performed:**
+1. Scans HTML, JS, and other files to identify classes and variables actually used
+2. Removes unused CSS classes, rules, and variables
+3. Cleans reset and normalization files keeping only necessary rules
+4. Identifies and removes empty or unused CSS files
+5. Optimizes import order and removes redundant imports
+6. Maintains a consistent style across the codebase
+
+**Example:**
+```
+@cleanCSS colorSelection/css
+```
+
+**Options:**
+- Add `verbose` to get detailed explanation: `@cleanCSS path/to/css verbose`
+- Add `dry-run` to simulate changes without applying them: `@cleanCSS path/to/css dry-run`
+
+When this command is used in a conversation, the AI will automatically understand it's a request to clean and optimize CSS/LESS files in the specified location.

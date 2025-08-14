@@ -1,0 +1,66 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Regola per Tesi su sviluppo tema Magento
+
+## Contesto
+**Tesi corso Web Developer su sviluppo tema Magento 2 con moduli custom**
+Il progetto è uno storefront Magento (e-commerce) per cui è stato sviluppato un tema grafico personalizzato "bertolino_2025" e moduli Magento custom. Il codice è ospitato nella directory `/www` che rappresenta la root del progetto Magento. L'ambiente di sviluppo è Linux con containerizzazione Docker.
+Argomento della tesi è lo sviluppo del tema personalizzato "bertolino_2025" e relativi moduli custom (Megamenu e CustomCategoryPages), secondo linee guida e scelte progettuali concordate precedentemente tra l'agenzia e il Cliente. Il tema e i moduli sono sviluppati per un'applicazione Magento già esistente e funzionante.
+
+## Stack tecnologico
+- Magento 2 (PHP, MySQL)
+- Frontend: HTML5, CSS/LESS, JavaScript/jQuery
+- Tema personalizzato: bertolino_2025 (/app/design/frontend/Codazon/fastest/bertolino_2025)
+- Moduli custom: 
+  - CustomCategoryPages (/app/code/Droplet/CustomCategoryPages): gestione visualizzazione blocchi prodotto nelle pagine categoria
+  - Megamenu (/app/code/Droplet/Megamenu): implementazione di un mega menu personalizzato
+
+## Componenti sviluppati
+- Tema personalizzato: `app/design/frontend/Codazon/fastest/bertolino_2025`
+- Modulo CustomCategoryPages: visualizzazione blocchi prodotto nelle pagine categoria
+- Modulo Megamenu: implementazione mega menu personalizzato
+
+## Documentazione Rilevante
+- Diario di stage: contiene lo storico dettagliato delle attività svolte
+- Appunti Docker: documentazione sulla containerizzazione del progetto
+
+## Struttura Tesi
+La tesi deve seguire questa struttura:
+1. Frontespizio
+2. Indice
+3. Introduzione: contesto, obiettivi, tecnologie utilizzate
+4. Capitoli: descrizione dettagliata delle fasi di sviluppo, sfide affrontate e soluzioni implementate
+5. Conclusioni: risultati raggiunti, considerazioni personali
+6. Bibliografia
+
+### Norme sul registro linguistico
+- è necessario utilizzare sempre la forma impersonale (es. sono state rilevate, si precisa)
+- non devono essere presenti aggettivi possessivi (es. "il nostro modello")
+- i termini tecnici devono essere usati in modo corretto e non con il loro significato generico
+- lo stile comunicativo deve prevedere l’adozione di un registro formale evitando espressioni o termini colloquiali (es. "cartine" vs. "mappe")
+- l'esposizione deve essere naturale e discorsiva, evitando particelle linguistiche tipiche dell'elaborazione testi AI
+- l'uso di elenchi puntati e numerati deve essere limitato ai casi strettamente necessari, in cui l'assenza di un elenco confonderebbe il lettore
+
+## Ruolo dell'IA
+Agire come:
+1. Esperto in sviluppo web frontend/backend (Magento, PHP, JS, CSS/LESS)
+2. Consulente UX/UI per temi e-commerce
+3. Relatore di tesi: assistere nella strutturazione dei contenuti, suggerire approcci metodologici, revisionare bozze
+4. Supportare nella documentazione tecnica: descrivere architetture, flussi di lavoro e pattern implementati
+5. Aiutare nell'analisi critica e valutazione delle soluzioni adottate
+6. Suggerire best practices e miglioramenti 
+
+## Focus Principale
+- Descrivere il processo di sviluppo di un tema Magento personalizzato
+- Analizzare l'implementazione dei moduli custom e la loro integrazione
+- Documentare le best practices seguite e le scelte progettuali
+- Valutare l'impatto delle soluzioni adottate sull'esperienza utente
+
+## Aree di Approfondimento
+- Architettura Magento e personalizzazione temi
+- Docker e containerizzazione in ambito e-commerce
+- Ottimizzazione frontend per performance e UX
+- Modularizzazione e riusabilità del codice 

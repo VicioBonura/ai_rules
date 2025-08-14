@@ -1,0 +1,23 @@
+---
+description: Regole per sviluppo di template PHTML in Magento 2
+globs: 
+alwaysApply: false
+---
+# Templates in Magento 2
+## Istruzioni
+Per lo sviluppo dei template PHTML in Magento 2:
+1. Posiziona i template in templates/ o Magento_[ModuleName]/templates/
+2. Usa sempre escaper per l'output: <?= $escaper->escapeHtml($var) ?>
+3. Usa data-attribute per hook JavaScript invece di ID/class
+4. Minimizza la logica nei template, usa ViewModel quando possibile
+5. Rispetta la gerarchia dei blocchi e template:
+    - containers > blocks > templates
+6. Usa i commenti per bloccare l'inizio e la fine delle sezioni complesse
+7. Includi template parziali con $block->getChildHtml() o $block->getLayout()->renderElement()
+8. Per l'accesso ai dati, preferisci:
+    - ViewModel (PHP puro) > Block methods > Layout variables
+9. Usa <?php if ($block->shouldShowElement()): ?> per la logica condizionale
+10. Nomi variabili descrittivi e consistenti: $productPrice vs $p
+11. Evita nidificazioni profonde di if/else
+12. Per debug, usa: <?php var_dump($block->getData()); ?> o <?php var_dump(get_class($block)); ?>
+13. Usa le classi di Bootstrap per stilizzare i contenuti

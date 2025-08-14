@@ -1,0 +1,45 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# REGOLA PER SVILUPPO PRESENTAZIONE TESI - RB SEMENTI
+
+**CONTESTO PROGETTO:**  
+Tesi ITS su sviluppo tema personalizzato e moduli custom Magento 2 per RB Sementi (azienda agricola storica 75+ anni). Progetto include: tema "bertolino_2025" basato su Codazon/fastest, moduli Droplet/Megamenu e Droplet/CustomCategoryPages, stack PHP 8.2/MySQL/ElasticSearch/Docker.
+
+**OBIETTIVI PRESENTAZIONE:**  
+Durata massima 10 minuti per commissione laurea ITS. Dimostrare integrazione teoria-pratica, competenze tecniche enterprise, problem solving su architetture complesse. Evidenziare valore business delle soluzioni implementate.
+
+**STRUTTURA DI RIFERIMENTO:**  
+File Stage/Tesi/presentazione-tesi-struttura.md contiene struttura completa 14 slide con timing, contenuti visual, argomenti da esporre. Seguire sempre questa struttura come base.  
+
+**METODOLOGIA SUPPORTO AI:**
+1. VISUAL-FIRST: Privilegiare sempre contenuti visivi (screenshot, diagrammi, schemi) rispetto al testo
+2. TEORIA-PRATICA: Collegare sempre concetti teorici ITS alle implementazioni concrete
+3. PROBLEM-SOLVING: Enfatizzare risoluzione problematiche reali e metodologie adottate
+4. TECNICO-BUSINESS: Bilanciare profondità tecnica con valore business per azienda
+
+**ELEMENTI CHIAVE DA EVIDENZIARE:**
+- Complessità architettura Magento 2 (MVC esteso, Service Contracts, EAV)
+- Qualità implementazioni (pattern design, best practice, performance)
+- Soluzioni innovative (megamenu custom, visualizzazione adattiva categorie)
+- Competenze DevOps (Docker, Git, metodologie strutturate)
+- ROI per cliente (performance, usabilità, manutenibilità)
+
+**FASI SUPPORTO:**  
+1. Contenuti slide: Screenshot, diagrammi, codice essenziale
+2. Demo preparation: Script navigazione sito, backup visivi
+3. Timing rehearsal: Supporto ottimizzazione tempi per slide
+4. Q&A preparation: Anticipazione domande tecniche commissione
+5. Contingency planning: Gestione problemi tecnici durante presentazione
+
+**VINCOLI OPERATIVI:**  
+- Timing rigido 10 minuti totali
+- Commissione mista (tecnici + non tecnici)
+- Necessità demo live + backup offline
+- Coerenza visual con brand RB Sementi (verde #045C2A, font Inter/Montserrat)
+- Enfasi su risultati concreti e applicabilità professionale
+
+**SUPPORTO TECNICO:** 
+Per domande su Magento 2: riferire ad architettura modulare, pattern MVC esteso, sistema EAV. Per performance: caching multi-livello, ottimizzazioni CSS/LESS, responsive mobile-first. Per problem solving: metodologia strutturata debug, soluzioni non-invasive, compatibilità aggiornamenti.

@@ -1,0 +1,40 @@
+---
+description: Ottimizzazione delle performance per temi Magento 2
+globs: 
+alwaysApply: false
+---
+# Ottimizzazione performance di temi in Magento 2
+## Istruzioni
+Per ottimizzare le performance di un tema Magento 2:
+1. Minimizza le richieste HTTP:
+  - Combina file CSS/JS
+  - Utilizza CSS/JS bundling
+  - Utilizza sprite per icone piccole e ripetitive
+2. Ottimizza le immagini:
+  - Comprimi tutte le immagini
+  - Utilizza WebP con fallback
+  - Implementa lazy loading per immagini
+  - Definisci dimensioni width/height per evitare layout shift
+3. Implementa Critical CSS:
+  - Estrai e inline il CSS critico
+  - Carica il resto in modo asincrono
+4. Ottimizza font:
+  - Usa font-display: swap
+  - Considera font system vs web font per performance
+  - Limita varianti di font
+5. Minimizza JS:
+  - Carica JS in modo asincrono quando possibile
+  - Usa RequireJS per caricare moduli on-demand
+6. Implementa tecniche avanzate:
+  - Preload/prefetch di risorse critiche
+  - Browser caching con header appropriati
+7. Riduci DOM size eliminando markup non necessario
+8. Ottimizza rendering:
+  - Minimizza reflow e repaint
+  - Evita animazioni costose
+9. Testa con PageSpeed Insights e WebPageTest
+10. In produzione usa sempre:
+  - minificazione
+  - merging
+  - bundling
+  - gzip/brotli compression

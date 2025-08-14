@@ -1,0 +1,23 @@
+---
+description: Regole per la gestione CSS/LESS in Magento 2
+globs: 
+alwaysApply: false
+---
+# Less / CSS in Magento 2
+
+## Istruzioni
+Per la gestione CSS/LESS in Magento 2:
+1. Il file principale è web/css/source/_extend.less
+2. Per sovrascrivere le variabili usa web/css/source/_theme.less
+3. Per sovrascrivere stili di moduli usa web/css/source/[Magento_ModuleName]/_extend.less
+4. Segui la metodologia BEMIT (BEM + namespacing + Inverted Triangle)
+5. Usa mixins Magento esistenti quando possibile (in _lib.less)
+6. Le media query devono seguire l'approccio mobile-first
+7. Definisci struttura responsive con i breakpoint standard di Magento:
+    - mobile: <= 767px
+    - tablet: 768px - 1023px
+    - desktop: >= 1024px
+8. Evita !important a meno che non sia assolutamente necessario
+9. Usa variabili per colori, font-size, spacing per mantenere consistenza
+10. Usa i CSS critical path per ottimizzare il rendering
+}

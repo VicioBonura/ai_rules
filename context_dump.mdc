@@ -1,0 +1,227 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Context Dump Rule - Trasferimento Informazioni Sessione AI
+
+## @context_dump
+
+### Scopo
+Generare file `context.md` **ottimizzato per machine reading** da parte dell'assistente AI per garantire trasferimento completo e rapido delle informazioni tra sessioni di lavoro.
+
+### Trigger
+Utilizzare `@context_dump` quando si ha necessità di:
+- Passare informazioni di contesto da una sessione AI all'altra
+- Documentare lo stato attuale del progetto per continuità
+- Salvare decisioni architetturali e problematiche risolte
+- Mantenere traccia dei test effettuati e risultati
+- Preservare setup ambiente HOST/CONTAINER per prossima sessione
+
+### CRITICO: Controllo Data Obbligatorio
+**PRIMA di generare qualsiasi context.md, SEMPRE eseguire:**
+```bash
+# Verificare data corrente
+date '+%Y-%m-%d'           # Format: YYYY-MM-DD per CHANGELOG
+date '+%Y-%m-%dT%H:%M:%SZ' # Format: ISO 8601 per TIMESTAMP
+```
+
+**REGOLA CRITICA**: MAI utilizzare date hardcoded o inventate. Sempre verificare data attuale via terminale prima di scrivere timestamp, data CHANGELOG, o qualsiasi riferimento temporale nei file generati.
+
+**SOSTITUZIONE OBBLIGATORIA**:
+- `[ISO_DATE]` → Valore effettivo da `date '+%Y-%m-%dT%H:%M:%SZ'`
+- `[YYYY-MM-DD]` → Valore effettivo da `date '+%Y-%m-%d'`
+- Qualsiasi `2024-XX-XX` → Data corrente verificata
+
+### Azione Automatica
+Quando invocata, questa rule genera automaticamente un file `context.md` nella directory `.ignore` del modulo corrente **strutturato per rapida comprensione AI** che include:
+
+#### 1. **Ambiente Multi-Container**
+- **HOST Environment**: Git root, branch attivo, comandi Git
+- **CONTAINER Environment**: Setup docker_bash, comandi Magento CLI
+- **Project Paths**: Root assoluto progetto, percorsi critici
+- **Versione Magento**: Compatibilità e feature disponibili
+
+#### 2. **Stato Progetto (AI-Structured)**
+```yaml
+TIMESTAMP: [ISO_DATE]
+MODULE_VERSION: [X.Y.Z]
+DEVELOPMENT_PHASE: [PLANNING|DEVELOPMENT|TESTING|PRODUCTION]
+NEXT_ACTIONS: [PRIORITIZED_LIST]
+```
+
+#### 3. **Architettura Implementata (Quick Reference)**
+- **Files Structure**: Tree completo con status (IMPLEMENTED|PLACEHOLDER|MISSING)
+- **Service Contracts**: Interface -> Implementation mapping
+- **Dependencies**: Direct dependencies e moduli reference
+- **Configuration**: System config attive con path
+
+#### 4. **Comandi Essenziali (Copy-Paste Ready)**
+```bash
+# HOST Commands (dalla git root)
+cd {project-root}/www
+git status && git branch
+
+# CONTAINER Commands (dalla project-root)  
+docker_bash -c "bin/magento cache:clean"
+docker_bash -c "bin/magento module:status ModuleName"
+```
+
+#### 5. **Problematiche e Soluzioni (Structured)**
+- **RESOLVED**: Issue -> Root Cause -> Solution Applied -> Test Result
+- **PENDING**: Issue -> Current Investigation -> Next Steps
+- **WORKAROUNDS**: Temporary Solution -> Permanent Fix Plan
+
+#### 6. **Test Matrix (AI-Readable)**
+```yaml
+FUNCTIONALITY_TESTS:
+  - name: [TEST_NAME]
+    status: [PASS|FAIL|PENDING] 
+    command: [EXACT_COMMAND]
+    expected: [EXPECTED_RESULT]
+```
+
+#### 7. **Context AI Instructions**
+- **Regole Critiche Attive**: Versioning, emoji, etc.
+- **Pattern di Reference**: Moduli da cui copiare
+- **Performance Requirements**: Target specifici
+- **Security Considerations**: Validazioni richieste
+
+### Formato Output (Machine-Optimized)
+```markdown
+# Context [ModuleName] Development Session
+
+## CRITICAL_AI_RULES
+**SHARED_RULES_REF**: Seguire tutte le regole critiche definite in `@rbsementi/sviluppo-setup`
+**NO_EMOJI**: DIVIETO ASSOLUTO emoji in documentazione
+**NO_VERSION_AUTO_UPDATE**: Mai aggiornare versioni senza autorizzazione utente
+**ENVIRONMENT**: HOST (git) + CONTAINER (docker_bash)
+
+## ENVIRONMENT_SETUP
+```yaml
+PROJECT_ROOT: [absolute_path]
+GIT_ROOT: [project_root]/www  
+BRANCH: [current_branch]
+MAGENTO_VERSION: [version]
+MODULE_NAMESPACE: [namespace]
+MODULE_TYPE: [Infrastructure|Business|Integration]
+```
+
+## COMMANDS_READY
+```bash
+# HOST Operations
+cd [project_root]/www
+git status && git log --oneline -5
+
+# CONTAINER Operations  
+docker_bash -c "bin/magento cache:clean"
+docker_bash -c "bin/magento setup:upgrade"
+docker_bash -c "bin/magento module:enable [namespace]_[module]"
+```
+
+## PROJECT_STATUS
+```yaml
+TIMESTAMP: [VERIFICATA_VIA_DATE_COMMAND]
+MODULE_VERSION: [X.Y.Z]
+PHASE: [PLANNING|DEVELOPMENT|TESTING|PRODUCTION]
+COMPLETION: [percentage]%
+NEXT_PRIORITY: [next_action]
+```
+
+## ARCHITECTURE_MAP
+```yaml
+IMPLEMENTED:
+  - [file_path]: [status_description]
+PLACEHOLDER:
+  - [file_path]: [planned_implementation]
+MISSING:
+  - [file_path]: [required_for]
+DEPENDENCIES:
+  - [module_name]: [reason]
+```
+
+## ISSUES_MATRIX
+```yaml
+RESOLVED:
+  - issue: [description]
+    root_cause: [analysis]
+    solution: [implementation]
+    test_result: [PASS|verification]
+
+PENDING:
+  - issue: [description]
+    investigation: [current_status]
+    next_steps: [action_list]
+
+WORKAROUNDS:
+  - temporary: [current_solution]
+    permanent_plan: [roadmap]
+```
+
+## TEST_SUITE
+```yaml
+FUNCTIONALITY_TESTS:
+  - name: [test_name]
+    status: [PASS|FAIL|PENDING]
+    command: [exact_command]
+    expected: [expected_result]
+    last_run: [timestamp]
+```
+
+## AI_CONTEXT_INSTRUCTIONS
+- **Reference Modules**: [moduli_da_copiare]
+- **Design Patterns**: [pattern_da_seguire]  
+- **Performance Targets**: [requirements_specifici]
+- **Security Rules**: [validazioni_richieste]
+- **Code Standards**: PSR + Magento Coding Standards
+
+---
+**AI_OPTIMIZED_CONTEXT** | Generated: [TIMESTAMP_VIA_DATE_COMMAND] | Session: [SESSION_ID]
+```
+
+### Best Practices (AI-Optimized)
+1. **Machine Reading First**: Struttura YAML/JSON per parsing rapido AI
+2. **Copy-Paste Commands**: Comandi pronti per esecuzione immediata
+3. **Status Codes**: PASS/FAIL/PENDING per valutazione automatica
+4. **NO EMOJI**: Testo pulito per machine processing
+5. **Structured Data**: Key-value pairs per rapida comprensione
+6. **VERIFIED TIMESTAMPS**: SEMPRE verificare data corrente via `date` command - MAI hardcoded
+7. **Timestamp ISO**: Format standard per chronological ordering
+8. **Absolute Paths**: Percorsi completi per immediata navigazione
+
+### Machine Reading Optimizations
+- **YAML Blocks**: Per data strutturati facilmente parseable
+- **Command Blocks**: Bash snippets copy-paste ready
+- **Status Enums**: Valori limitati per decision making
+- **Hierarchical Structure**: Sezioni prioritizzate per scanning
+- **Reference Links**: Direct links a codice e documentazione
+
+### Integration con Workflow
+- **Pre-Session**: AI legge context.md per immediate setup mentale
+- **Development**: Context dump dopo ogni milestone completato
+- **Debugging**: Context dump dopo identificazione root cause problemi  
+- **Testing**: Context dump dopo cicli completi di test con results matrix
+- **Session-End**: Context dump obbligatorio per trasferimento stato
+
+### Critical AI Rules Integration
+Ogni context.md **DEVE** includere riferimento alle regole critiche condivise:
+- **REGOLE_CRITICHE_CONDIVISE**: Riferimento completo a `@rbsementi/sviluppo-setup`
+- **NO_EMOJI**: Regola critica documentazione
+- **NO_VERSION_AUTO_UPDATE**: Regola critica versioning
+- **ENVIRONMENT_DUALITY**: Setup HOST/CONTAINER
+- **REFERENCE_MODULES**: Pattern da seguire da codebase esistente
+
+### File Generated
+- `context.md` nella directory `.ignore` del modulo attivo
+- **AI-Optimized Format**: Struttura per rapid comprehension
+- **Machine-Readable**: YAML + Markdown per best parsing
+- Sovrascrive sempre l'eventuale context precedente
+
+---
+**AI_RULE** | Context ottimizzato per machine reading e immediate actionability
+
+### DRY Integration Note
+Questa regola è complementare a `@rbsementi/sviluppo-setup`:
+- **sviluppo-setup**: Template context per setup iniziale moduli
+- **context_dump**: Template context per session transfer AI
+- **Regole critiche**: Condivise e centralizzate in sviluppo-setup

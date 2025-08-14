@@ -1,0 +1,11 @@
+---
+description: Regole per lo sviluppo in Magento 2
+globs: 
+alwaysApply: false
+---
+# Sviluppo di codice in Magento 2
+
+## Istruzioni
+1. il vendor di default è `Droplet`, fai riferimento a questo se non diversamente specificato
+2. L'applicazione è containerizzata, per accedere alla bash di Magento servono i comandi:
+    - cd ~/docker-compose/rbsementi.local && docker exec -it rbsementilocal_php-magento bash

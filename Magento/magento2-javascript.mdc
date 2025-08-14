@@ -1,0 +1,25 @@
+---
+description: Regole per lo sviluppo JavaScript in Magento 2
+globs: 
+alwaysApply: false
+---
+# Javascript in Magento 2
+## Istruzioni
+Per lo sviluppo JavaScript in Magento 2:
+1. Usa RequireJS per la modularizzazione del codice
+2. Definisci nuovi moduli in web/js/[nome-modulo].js
+3. Utilizza i data-mage-init o x-magento-init per inizializzare componenti JS
+4. Estendi le classi JS esistenti con uiComponent o Component
+5. Segui la convenzione dei mixin per estendere JS esistenti
+6. Utilizza i knockout.js templates per componenti dinamici
+7. Usa jQuery con moderazione, preferendo JavaScript nativo quando possibile
+8. Evita manipolazioni DOM dirette, usa i data bindings
+9. Per componenti custom, segui la struttura:
+  - web/js/view/ per viste UI
+  - web/js/model/ per i modelli di dati
+  - web/js/[nome-componente]/ per componenti complessi
+10. Minimizza le richieste HTTP usando i bundle JS in produzione
+11. Definisci le traduzioni nelle stringhe JS usando __('testo')
+12. Per il debug JS, usa 'requirejs-config.js' con:
+  map: { '*': { [nome-modulo]: [nome-modulo-debug] } }
+}

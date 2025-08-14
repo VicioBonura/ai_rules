@@ -1,0 +1,12 @@
+---
+description: Regole di scrittura codice
+globs: 
+alwaysApply: false
+---
+# Design patterns
+utilizza sempre i pattern più recenti e le best practices per la scrittura del codice:
+- arrow functions
+- destructuring
+- template literals
+- early return
+- approccio DRY

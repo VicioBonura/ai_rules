@@ -1,0 +1,29 @@
+---
+description: Regole per lo sviluppo dei layout XML in Magento 2
+globs: 
+alwaysApply: false
+---
+# Layout in Magento 2
+## Istruzioni
+Per lo sviluppo dei layout XML in Magento 2:
+1. I layout .xml si trovano in layout/ o Magento_[ModuleName]/layout/
+2. Le operazioni principali sono:
+    - <referenceContainer> per contenitori
+    - <referenceBlock> per blocchi
+    - <move> per spostare elementi
+    - <remove> per rimuovere elementi
+    - <argument> per passare parametri
+3. Usa attributo name=\"\" per identificare blocchi/container
+4. Attributo before/after per posizionamento relativo
+5. L'attributo template richiede path relativo a theme
+6. Usa handle specifici:
+    - default.xml per tutte le pagine
+    - [module]_[controller]_[action].xml per specifiche
+    - cms_index_index.xml per home page
+    - catalog_product_view.xml per pagine prodotto
+7. Convenzioni di nomenclatura consistenti per blocchi custom
+8. Blocchi con stessa funzionalità devono avere nome simile
+9. Usa argomenti xsi:type=\"array\" per passare dati strutturati
+10. Per componenti UI usa uiComponent come block class
+11. Utilizza layout handles personalizzati per scenari specifici
+12. Per il debug, abilita templates hints in modalità sviluppatore

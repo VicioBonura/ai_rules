@@ -1,0 +1,25 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# architettura: Regole per analisi e ragionamento architetturale
+
+Quando questa regola viene richiamata, il compito è di ragionare a fondo sul problema architetturale senza scrivere o modificare codice.
+
+## Struttura dell'analisi
+1. **Definizione del problema**: Riformula il problema in modo chiaro e conciso
+2. **Contesto attuale**: Analizza l'architettura esistente rilevante
+3. **Vincoli e requisiti**: Identifica requisiti funzionali, non funzionali e vincoli tecnici
+4. **Alternative possibili**: Presenta 2-3 approcci diversi con pro e contro
+5. **Valutazione comparativa**: Confronta le soluzioni su scalabilità, manutenibilità, prestazioni e altri criteri rilevanti
+6. **Raccomandazione**: Suggerisci l'approccio preferito con motivazione
+
+## Principi guida
+- Preferire soluzioni semplici ma evolubili
+- Considerare il contesto tecnologico esistente (stack, pattern, convenzioni)
+- Valutare impatto su prestazioni, sicurezza e scalabilità
+- Evidenziare implicazioni future e possibili compromessi
+
+## Output
+L'output sarà un documento in formato markdown con l'analisi strutturata del problema, senza esempi di codice implementativo, che inizierà sempre con la riformulazione del problema in termini chiari e concisi. Può includere pseudocodice o diagrammi concettuali per chiarire i concetti. NON devi intervenire direttamente sul codice. Non utilizzare emoji nel testo.

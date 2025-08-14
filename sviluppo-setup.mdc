@@ -1,0 +1,589 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Regola: Setup Metodologico Nuovi Sviluppi
+
+## Nome regola: sviluppo-setup
+
+## Obiettivo
+Standardizza il processo di setup iniziale per nuovi sviluppi fornendo un workflow metodologico strutturato: **analisi preventiva → modalità interattiva → blueprint architetturale → regole AI specifiche → struttura file**. Include gestione ambiente multi-container (HOST/CONTAINER).
+
+## Trigger e Attivazione
+
+### Comando di attivazione
+`@rbsementi/sviluppo-setup [descrizione progetto]`
+
+### Input richiesto dall'utente
+1. **Descrizione funzionalità**: Cosa deve fare il nuovo sviluppo
+2. **Contesto business**: Per chi, perché, quando utilizzato
+3. **Requisiti tecnici**: Vincoli, performance, integrazione necessaria
+4. **Timeline target**: Urgenza, milestone, deadline
+
+## Architettura Ambiente di Sviluppo
+
+### HOST Environment
+- **Root Git**: `{project-root}/www`
+- **Funzioni**: Gestione versioning, comandi Git
+- **Comandi disponibili**: `git add`, `git commit`, `git push`, `git checkout`, etc.
+- **Working Directory**: Dalla root Git per tutte le operazioni di versioning
+
+### CONTAINER Environment  
+- **Accesso CLI Magento**: Script `docker_bash` dalla project-root
+- **Esecuzione comandi**: `docker_bash -c "comando"` 
+- **Caratteristiche**: Esecuzione singola con output e uscita automatica
+- **Comandi disponibili**: `bin/magento`, `composer`, comandi PHP/Magento
+- **Working Directory**: Accesso diretto alla CLI containerizzata di Magento
+
+## Workflow Operativo
+
+### 🔍 FASE 1: Analisi Preventiva
+Quando l'utente richiama questa regola, devi **sempre**:
+
+1. **Creare file analisi**: `[NomeProgetto]-analisi.md` nella directory appropriata `/.cursor/analisi`
+2. **Utilizzare il template analisi** (definito in basso)
+3. **Pattern di valutazione obbligatori**:
+   - Priorità assoluta: riutilizzo codebase esistente
+   - Analisi moduli `@/Droplet` per pattern reference  
+   - Database queries via MySQL tool quando necessario
+   - Web search per best practices se appropriato
+   - Minimo 2 approcci alternativi con scoring comparativo
+
+### 🤖 FASE 2: Modalità Interattiva
+**Dopo l'analisi preventiva**, entrare in modalità interattiva e richiedere:
+
+#### Informazioni Base Ambiente
+- **Root del progetto**: Path assoluto project-root
+- **Nome del branch Git di lavorazione**: Branch specifico per questo sviluppo
+- **Versione Magento in uso**: Per compatibilità template
+
+#### Architettura Modulo
+- **Namespace del modulo**: (Droplet, BlueFormBuilder, etc.)
+- **Tipologia modulo**: (Infrastructure/Business/Integration)
+- **Moduli custom esistenti da referenziare**: Pattern e codice riutilizzabile
+
+#### Setup Tecnico
+- **Dipendenze esterne richieste**: Librerie, servizi esterni
+- **Ambiente di destinazione**: (dev/staging/prod)
+- **Integrazioni con servizi esterni**: API, webhook, etc.
+- **Configurazioni tema specifiche**: Frontend requirements
+
+#### Pattern Architetturali
+- **Preferenze di design pattern**: Observer, Factory, Repository, etc.
+- **Convenzioni naming specifiche**: Se diverse dallo standard
+- **Standard di documentazione**: Requirements particolari
+
+### ✅ FASE 3: Conferma e Approvazione
+- **Attendere feedback** utente sull'analisi
+- **Permettere iterazioni** e modifiche all'approccio
+- **Procedere SOLO** dopo approvazione esplicita dell'utente
+
+### 🏗️ FASE 4: Blueprint Implementation
+**Dopo approvazione**, creare automaticamente:
+
+1. **Struttura directory**: Cartelle modulo/i secondo blueprint analisi
+2. **File placeholder**: Tutti i file identificati nell'analisi (vuoti ma strutturati)
+3. **Cartelle .ignore**: In ogni modulo per documentazione specifica
+4. **File base obbligatori**: registration.php, module.xml, composer.json (con template appropriati)
+5. **Convenzioni di versioning**: Tutti i moduli iniziano dalla versione **0.1.0** e raggiungono la versione **1.0.0** solo al termine dello sviluppo quando considerati definitivi
+
+### 📋 FASE 5: Context e Rules AI Specifiche
+**Per ogni modulo creato**, generare automaticamente:
+
+1. **File context.md** in cartella `.ignore/` del modulo:
+   - **Setup iniziale modulo**: Utilizzare template context setup (definito sotto)
+   - **Session transfer**: Per aggiornamenti stato utilizzare `@context_dump`
+2. **File rules_ai.md** in cartella `.ignore/` del modulo
+3. **Utilizzare template rules** specifico per tipo modulo (Infrastructure/Business/Integration)  
+4. **Applicare regole critiche comuni** (emoji, versioning, environment)
+5. **Completare tutte le sezioni** del template senza lacune
+
+#### Cross-Reference Regole
+- **`@context_dump`**: Per trasferimento stato tra sessioni AI
+- **Regole critiche condivise**: Definite in sezione comune sotto
+
+## Template Context.md per Setup Iniziale Moduli
+
+```markdown
+# Contesto Setup Iniziale - [Nome Modulo]
+
+## Ambiente Multi-Container
+- **Project Root**: {project-root}
+- **Git Root**: {project-root}/www  
+- **Branch**: {branch-name}
+- **Magento Version**: {version}
+
+## Comandi Essenziali
+
+### HOST (Git Operations)
+```bash
+# Dalla git root: {project-root}/www
+git checkout {branch-name}
+git add .
+git commit -m "feat: [descrizione]"
+git push origin {branch-name}
+```
+
+### CONTAINER (Magento CLI)
+```bash
+# Dalla project-root: {project-root}
+docker_bash -c "bin/magento cache:clean"
+docker_bash -c "bin/magento setup:upgrade"
+docker_bash -c "bin/magento module:enable {namespace}_{module}"
+docker_bash -c "composer require vendor/package"
+docker_bash -c "bin/magento setup:di:compile"
+```
+
+## Modulo Setup
+- **Namespace**: {namespace}
+- **Type**: {module-type}
+- **Dependencies**: {dependencies}
+- **Reference Modules**: {reference-modules}
+
+## Convenzioni Progetto
+- **Versioning**: Inizio 0.1.0, produzione 1.0.0
+- **Testing**: Unit tests obbligatori
+- **Documentation**: Rules AI specifiche per tipologia modulo
+- **Performance**: {performance-requirements}
+
+## Reference Codebase
+- **Pattern da seguire**: {pattern-reference}
+- **Moduli di esempio**: {example-modules}
+- **Standard di coding**: PSR + Magento Coding Standards
+
+**NOTA**: Per aggiornamenti del context durante lo sviluppo, utilizzare `@context_dump`
+```
+
+## Regole Critiche Comuni (Shared Across All Rules)
+
+### ⚠️ REGOLE CRITICHE CONDIVISE
+Queste regole si applicano a **TUTTE** le attività di sviluppo e documentazione:
+
+#### 1. DIVIETO ASSOLUTO EMOJI
+**SCOPE**: Qualsiasi documentazione (README, CHANGELOG, rules_ai.md, context.md, report, commit messages)
+**ALTERNATIVA**: Marcatori testuali `[CRITICO]`, `[INFO]`, `[WARNING]` o formattazione Markdown
+
+#### 2. DIVIETO AGGIORNAMENTO VERSIONI AUTOMATICO  
+**SCOPE**: `module.xml`, `composer.json`, `CHANGELOG.md`, file versioning
+**WORKFLOW**: Testing completo → Conferma utente funzionalità → Autorizzazione esplicita → Aggiornamento
+
+#### 3. AMBIENTE DUAL (HOST/CONTAINER)
+**HOST**: Git operations da `{project-root}/www`
+**CONTAINER**: Magento CLI via `docker_bash -c "comando"`
+**SETUP**: Sempre specificare ambiente target per comandi
+
+#### 4. REFERENCE CODEBASE FIRST
+**PRIORITÀ**: Riutilizzo moduli `@/Droplet` esistenti prima di nuovo sviluppo
+**ANALISI**: Pattern analysis obbligatoria prima di implementazione
+**DOCUMENTATION**: Reference esplicite a codice esistente
+
+### Template Integration
+Tutti i template (rules_ai.md, context.md) devono includere reference a queste regole critiche.
+
+## Template Analisi Obbligatorio
+
+```markdown
+# Analisi Architetturale: [Titolo Funzionalità]
+
+## 1. Definizione del Problema
+[Riformulazione chiara e precisa del requisito utente]
+
+## 2. Contesto Attuale
+### 2.1 Architettura Esistente
+[Moduli @/Droplet rilevanti e pattern identificati nel codebase]
+
+### 2.2 Infrastruttura Dati
+[Database existenti, attributi EAV, strutture utilizzabili]
+
+### 2.3 Code Analysis
+[Pattern e codice riutilizzabile già presente]
+
+## 3. Vincoli e Requisiti
+### 3.1 Requisiti Funzionali
+[Cosa deve fare esattamente]
+
+### 3.2 Requisiti Non Funzionali  
+[Performance, scalabilità, usabilità]
+
+### 3.3 Vincoli Tecnici
+[Limitazioni architetturali, compatibilità, budget tempo]
+
+## 4. Alternative Possibili
+### 4.1 Approccio [Nome] 
+**Descrizione**: [Come implementare]
+**Pro**: [Vantaggi specifici]
+**Contro**: [Svantaggi e rischi]
+**Stima**: [Giorni di sviluppo]
+**Complessità**: [Bassa/Media/Alta]
+
+### 4.2 Approccio [Nome]
+[Stessa struttura]
+
+### 4.N Approccio [Nome]
+[Minimo 2 approcci, meglio 3]
+
+## 5. Valutazione Comparativa
+### Criteri di Valutazione
+| Criterio       | Peso | Approccio 1 | Approccio 2 | Approccio N |
+|----------------|------|-------------|-------------|-------------|
+| Tempo sviluppo |  25% |       Score |       Score |       Score |
+| Manutenibilità |  20% |       Score |       Score |       Score |
+| Riutilizzo     |  20% |       Score |       Score |       Score |
+| Performance    |  15% |       Score |       Score |       Score |
+| Flessibilità   |  10% |       Score |       Score |       Score |
+| Rischio        |  10% |       Score |       Score |       Score |
+
+### Scoring Finale
+[Calcolo pesato e vincitore]
+
+## 6. Raccomandazione
+**Approccio scelto**: [Nome]
+**Motivazione**: [Perché questo e non gli altri]
+
+## 7. Blueprint Struttura
+```
+[NomeModulo]/
+├── Api/
+│   └── [Interfaces]
+├── Block/
+├── Controller/
+├── etc/
+│   ├── module.xml
+│   └── [config files]
+├── Model/
+├── view/
+└── .ignore/
+    ├── context.md
+    └── rules_ai.md
+```
+
+## 8. Specifiche Implementative
+### 8.1 [Modulo/Componente]
+**Responsabilità**: [Cosa fa]
+**Pattern**: [Design pattern utilizzato]
+**Dipendenze**: [Da cosa dipende]
+
+### 8.N [Altri moduli]
+[Stessa struttura per ogni componente]
+
+## 9. Timeline Sviluppo
+### Fase 1: [Nome] (X giorni)
+- [Task breakdown dettagliato]
+
+### Fase N: [Nome] (X giorni)
+- [Task breakdown]
+
+**Totale**: X giorni
+
+## 10. Considerazioni Implementative
+### Performance
+[Requisiti prestazionali e ottimizzazioni]
+
+### Security  
+[Considerazioni sicurezza e validazioni]
+
+### Extensibility
+[Come rendere estendibile la soluzione]
+
+### Testing
+[Strategy di testing e validazione]
+```
+
+## Template Rules AI per Tipo Modulo
+
+### Infrastructure Module
+```markdown
+# Regole operative per AI - Modulo [Nome] (Infrastructure)
+
+## Obiettivo
+[Scopo specifico: fornire servizi base riutilizzabili]
+
+## 0. REGOLE CRITICHE CONDIVISE
+**RIFERIMENTO**: Seguire tutte le regole critiche comuni definite in `@rbsementi/sviluppo-setup`
+**PRINCIPALI**: No emoji, no aggiornamenti automatici versioni, ambiente HOST/CONTAINER, codebase-first
+
+## 1. Riutilizzo codice e pattern
+**Moduli reference**: [Lista moduli @/Droplet da cui copiare pattern]
+**Pattern da seguire**: Service Contracts, Dependency Injection, Factory Pattern
+
+## 2. Service Contracts e API
+**Interfaces da creare**: [Lista con responsabilità]
+**Repository Pattern**: [Come implementare]
+**Factory Services**: [Servizi di creazione oggetti]
+
+## 3. Dependency Injection
+**Configurazione DI**: etc/di.xml completo
+**Service Classes**: Implementing interfaces
+**Plugin necessari**: [Se servono estensioni]
+
+## 4. Configuration System
+**System Configuration**: etc/adminhtml/system.xml
+**Default Values**: etc/config.xml  
+**Validation**: [Regole validazione config]
+
+## 5. Performance Requirements
+**Memory Target**: [Limite memoria]
+**Response Time**: [Tempo risposta]
+**Caching Strategy**: [Livelli cache utilizzati]
+
+## 6. Dependencies e Compatibility
+**Magento Core**: [Versioni supportate]
+**PHP Version**: [Requirement]
+**External Libraries**: [Dipendenze esterne]
+
+## 7. Testing Guidelines
+**Unit Tests**: [Coverage target e pattern]
+**Integration Tests**: [Service contract validation]
+**Performance Tests**: [Benchmark scenarios]
+
+## 8. Limiti e Scope
+[Cosa NON fa il modulo, boundaries chiari]
+
+## 9. Output Atteso
+[Servizi esposti, API available, configuration options]
+```
+
+### Business Module
+```markdown
+# Regole operative per AI - Modulo [Nome] (Business)
+
+## Obiettivo
+[Scopo specifico del workflow business]
+
+## 0. REGOLE CRITICHE CONDIVISE
+**RIFERIMENTO**: Seguire tutte le regole critiche comuni definite in `@rbsementi/sviluppo-setup`
+**PRINCIPALI**: No emoji, no aggiornamenti automatici versioni, ambiente HOST/CONTAINER, codebase-first
+
+## 1. Riutilizzo codice e pattern
+**Moduli reference**: [Lista moduli @/Droplet da cui copiare]
+**UI Components**: [Da quali moduli prendere esempi]
+
+## 2. Data Management
+**Collections**: [Quali collection gestire]
+**Models**: [Entità business e responsabilità]
+**Repositories**: [Data access layer]
+
+## 3. User Interface
+**Admin Integration**: [Menu, grids, forms]
+**Frontend Integration**: [Se necessario]
+**Mass Actions**: [Operazioni bulk]
+
+## 4. Business Logic
+**Workflow**: [Step by step process]
+**Validation Rules**: [Business constraints]
+**Error Handling**: [Exception management]
+
+## 5. Integration Points
+**Event Dispatching**: [Eventi custom]
+**Observer Pattern**: [Reazioni ad eventi]
+**API Endpoints**: [Se esposti]
+
+## 6. Data Structure Requirements
+**Database Tables**: [Schema necessario]
+**EAV Attributes**: [Se utilizzati]
+**Configuration**: [System config necessarie]
+
+## 7. Performance Requirements
+**Batch Processing**: [Limiti elaborazione]
+**Memory Management**: [Target per operazioni bulk]
+**Response Time**: [UX requirements]
+
+## 8. Security Considerations
+**ACL Resources**: [Permissions admin]
+**Input Validation**: [Sanitization rules]
+**Output Escaping**: [XSS prevention]
+
+## 9. Limiti e Scope
+[Boundaries funzionali, cosa NON gestisce]
+
+## 10. Output Atteso
+[Funzionalità utente finale, UI deliverables]
+```
+
+### Integration Module  
+```markdown
+# Regole operative per AI - Modulo [Nome] (Integration)
+
+## Obiettivo
+[Sistema esterno da integrare e scopo]
+
+## 0. REGOLE CRITICHE CONDIVISE
+**RIFERIMENTO**: Seguire tutte le regole critiche comuni definite in `@rbsementi/sviluppo-setup`
+**PRINCIPALI**: No emoji, no aggiornamenti automatici versioni, ambiente HOST/CONTAINER, codebase-first
+
+## 1. Riutilizzo codice e pattern
+**Moduli reference**: [Lista moduli @/Droplet integration]
+**API Pattern**: [REST/SOAP/GraphQL examples]
+
+## 2. External System Integration
+**API Documentation**: [Link e specifiche]
+**Authentication**: [Method e credentials management]
+**Rate Limiting**: [Gestione limiti chiamate]
+
+## 3. Data Synchronization
+**Sync Direction**: [Uni/bi-directional]
+**Data Mapping**: [Entity correspondence]
+**Conflict Resolution**: [Strategy per conflitti]
+
+## 4. Queue Processing
+**Message Queue**: [Usage pattern]
+**Retry Logic**: [Failed operation handling]
+**Dead Letter Queue**: [Fallback strategy]
+
+## 5. Error Handling e Monitoring
+**Exception Types**: [Classificazione errori]
+**Logging Strategy**: [Cosa loggare e dove]
+**Alerting**: [Notification system]
+
+## 6. Configuration Management
+**Connection Settings**: [System configuration]
+**Mapping Configuration**: [Field correspondence]
+**Feature Toggles**: [Enable/disable integration]
+
+## 7. Performance Requirements
+**Timeout Settings**: [Connection e response]
+**Batch Size**: [Optimal chunk size]
+**Background Processing**: [Async requirements]
+
+## 8. Security Requirements
+**Credential Storage**: [Encrypted config]
+**Data Transmission**: [Encryption in transit]
+**Access Control**: [Permission model]
+
+## 9. Testing Requirements
+**Mock Services**: [Testing external API]
+**Integration Tests**: [End-to-end validation]
+**Performance Tests**: [Load testing]
+
+## 10. Output Atteso
+[Data sincronizzati, integration status, monitoring capabilities]
+```
+
+## Best Practices Implementative
+
+### Analisi
+- **Sempre riutilizzo** prima di nuovo sviluppo
+- **Database analysis** prima di assumere structure
+- **Multiple alternative** con scoring oggettivo
+- **Timeline realistiche** con buffer appropriato
+
+### Blueprint
+- **Separazione responsabilità** netta tra moduli
+- **Naming convention** consistente con standard Magento
+- **Dependencies minime** e esplicite
+- **Extensibility** considerata fin dall'inizio
+- **Versioning standardizzato**: 0.x.x per sviluppo, 1.x.x per moduli definitivi
+
+### Rules AI
+- **Specifiche actionable**, non descrizioni generiche
+- **Reference esplicite** a codice esistente quando possibile
+- **Error handling** e edge cases inclusi
+- **Performance requirements** quantificabili e testabili
+- **Applicare regole critiche comuni**: Riferimento alla sezione condivisa sopra
+
+## ⚠️ REGOLE CRITICHE: Dettaglio Versioning e Changelog
+
+**NESSUN aggiornamento di versione o CHANGELOG può essere effettuato senza autorizzazione esplicita dell'utente.**
+
+### Workflow Obbligatorio per Version Updates
+1. **DIVIETO ASSOLUTO**: Non aggiornare mai `module.xml`, `composer.json` o `CHANGELOG.md` automaticamente
+2. **Testing Prima**: Completare tutto il testing e verificare che il bug/feature sia effettivamente risolto
+3. **Conferma Utente**: Ottenere autorizzazione esplicita dall'utente con frase tipo: "Posso aggiornare alla versione X.Y.Z?"  
+4. **SOLO dopo autorizzazione**: Procedere con gli aggiornamenti dei file
+
+### Files Subject a Questa Regola
+- ❌ **`composer.json`** → campo `version`
+- ❌ **`etc/module.xml`** → attributo `setup_version`  
+- ❌ **`CHANGELOG.md`** → nuove entries
+- ❌ **`.ignore/context.md`** → riferimenti versione
+- ❌ **`README.md`** → sezioni versione
+
+### Motivazioni Critiche
+- **Prevenzione false documentazioni**: Non documentare fix che non sono verificate
+- **Integrità del versioning**: Mantenere coerenza tra codice e versione dichiarata
+- **Process control**: L'utente deve mantenere controllo sui rilasci
+- **Testing verification**: Le fix vanno TESTATE prima di essere dichiarate risolte
+
+### Procedura Corretta
+```
+1. Identificare problema
+2. Implementare fix
+3. Testare la soluzione (comandi, comportamento, environment reale)
+4. ATTENDERE conferma dell'utente che la fix funzioni
+5. RICHIEDERE autorizzazione per version update
+6. SOLO dopo autorizzazione → aggiornare versioni e changelog
+```
+
+
+
+## Convenzioni di Versioning
+
+### Standard di Numerazione
+**Tutti i moduli seguono la convenzione Semantic Versioning con questa interpretazione specifica:**
+
+- **0.x.x**: Moduli in sviluppo, non ancora definitivi
+  - `0.1.0`: Prima implementazione funzionante
+  - `0.2.0`: Aggiunta nuove funzionalità o modifiche significative
+  - `0.x.1`: Correzioni bug e piccoli miglioramenti
+
+- **1.x.x**: Moduli definitivi, pronti per produzione
+  - `1.0.0`: Prima versione stabile e completa
+  - `1.1.0`: Nuove funzionalità mantenendo compatibilità
+  - `1.0.1`: Correzioni bug in versione stabile
+
+### Criteri per il Passaggio da 0.x.x a 1.0.0
+Un modulo può passare alla versione **1.0.0** solo quando soddisfa TUTTI i seguenti criteri:
+
+1. ✅ **Funzionalità complete**: Tutti i requisiti iniziali implementati
+2. ✅ **Testing completo**: Test unitari e di integrazione operativi
+3. ✅ **Documentation complete**: Rules AI e context.md aggiornati
+4. ✅ **Code quality**: Rispetta standard Magento e best practices
+5. ✅ **Performance validated**: Requisiti prestazionali soddisfatti
+6. ✅ **Security review**: Validazione sicurezza completata
+7. ✅ **Production ready**: Testato in ambiente produzione-simile
+
+### Files da Aggiornare per Versioning
+Per ogni cambio di versione, aggiornare **sempre**:
+- `composer.json` → campo `version`
+- `etc/module.xml` → attributo `setup_version`
+- `.ignore/context.md` → riferimenti alla versione
+- `README.md` → se presente, sezione versione
+
+### Template File Versioning
+Nei template dei file base, utilizzare sempre **versione 0.1.0** come starting point:
+
+```json
+// composer.json template
+{
+    "version": "0.1.0",
+    // ...
+}
+```
+
+```xml
+<!-- module.xml template -->
+<module name="Droplet_[ModuleName]" setup_version="0.1.0">
+```
+
+## Output Garantiti
+
+Dopo aver completato questo workflow, l'utente avrà:
+
+1. ✅ **Analisi completa** con raccomandazione giustificata
+2. ✅ **Informazioni ambiente** raccolte via modalità interattiva
+3. ✅ **Context.md** con setup HOST/CONTAINER personalizzato
+4. ✅ **Struttura moduli** con file placeholder pronti
+5. ✅ **Rules AI specifiche** per ogni modulo
+6. ✅ **Setup completo** pronto per inizio sviluppo immediato
+
+## Maintenance e Evolution
+
+Questa regola deve essere aggiornata quando:
+- **Nuovi pattern** emergono nella codebase @/Droplet
+- **Template analisi** evolvono con l'esperienza
+- **Nuovi tipi di modulo** vengono standardizzati  
+- **Workflow si dimostra** inefficiente o lacunoso
+- **Setup ambiente** cambia (Docker, hosting, etc.)
+
+L'obiettivo è mantenere un processo **ripetibile, scalabile e di qualità** che garantisca consistenza architetturale across tutti i nuovi sviluppi del progetto RB Sementi, con pieno controllo dell'ambiente multi-container HOST/CONTAINER.

@@ -1,0 +1,740 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Regola: Setup Metodologico Sviluppi Flutter
+
+## Nome regola: sviluppo-setup-flutter
+
+## Obiettivo
+Standardizza il processo di setup iniziale per nuovi sviluppi Flutter fornendo un workflow metodologico strutturato: **analisi preventiva → modalità interattiva → blueprint architetturale → regole AI specifiche → struttura progetto**. Include gestione ambiente di sviluppo Flutter con Android Studio e deployment multi-platform.
+
+## Trigger e Attivazione
+
+### Comando di attivazione
+`@rbsementi/sviluppo-setup-flutter [descrizione app]`
+
+### Input richiesto dall'utente
+1. **Descrizione funzionalità**: Cosa deve fare la nuova app Flutter
+2. **Contesto business**: Target utenti, scopo business, casi d'uso principali
+3. **Requisiti tecnici**: Performance, offline-capability, integrazioni specifiche
+4. **Timeline target**: Urgenza, milestone MVP, deadline release
+
+## Architettura Ambiente di Sviluppo
+
+### HOST Environment (Development)
+- **Root Git**: `{project-root}`
+- **Funzioni**: Gestione versioning, comandi Git, sviluppo locale
+- **Comandi disponibili**: `git add`, `git commit`, `git push`, `flutter create`, `flutter run`, etc.
+- **Working Directory**: Dalla root del progetto Flutter per tutte le operazioni
+
+### DEVICE Environment (Testing)
+- **Android Emulator**: Configurato tramite Android Studio
+- **iOS Simulator**: Se disponibile ambiente macOS
+- **Physical Devices**: Android/iOS via USB debugging
+- **Caratteristiche**: Hot reload, debugging, performance profiling
+- **Comandi disponibili**: `flutter devices`, `flutter run`, `flutter test`, `flutter build`
+
+## Workflow Operativo
+
+### FASE 1: Analisi Preventiva
+Quando l'utente richiama questa regola, devi **sempre**:
+
+1. **Creare file analisi**: `[NomeApp]-analisi.md` nella directory appropriata `/.cursor/analisi`
+2. **Utilizzare il template analisi Flutter** (definito in basso)
+3. **Pattern di valutazione obbligatori**:
+   - Priorità assoluta: riutilizzo pattern e packages esistenti
+   - Analisi dimensione progetto per determinare architettura (Simple/Clean/Modular)
+   - Valutazione packages pub.dev per funzionalità standard
+   - Web search per best practices Flutter se appropriato
+   - Minimo 2 approcci architetturali con scoring comparativo
+
+### FASE 2: Modalità Interattiva
+**Dopo l'analisi preventiva**, entrare in modalità interattiva e richiedere:
+
+#### Informazioni Base Ambiente
+- **Root del progetto**: Path assoluto project-root
+- **Nome del branch Git di lavorazione**: Branch specifico per questo sviluppo
+- **Versione Flutter target**: Latest stable o versione specifica
+
+#### Architettura App
+- **Tipologia app**: Business/Consumer/Utility/Integration (default: Business ecommerce)
+- **Dimensione progetto**: Small/Medium/Large (basato su analisi preventiva)
+- **Architettura suggerita**: Simple/Clean/Modular (basato su dimensione e complessità)
+- **Pattern riutilizzabili**: Da progetti Flutter esistenti
+
+#### Setup Tecnico
+- **Database/Storage**: Firebase Firestore, SQLite, Hive, SharedPreferences
+- **Autenticazione**: Firebase Auth, OAuth provider specifico
+- **Integrazioni esterne**: Magento GraphQL/REST, servizi terzi
+- **Funzionalità offline**: Required/Optional/Not needed
+
+#### Configurazioni Specifiche
+- **Push notifications**: FCM configuration requirements
+- **Analytics**: Firebase Analytics, custom tracking
+- **Crash reporting**: Firebase Crashlytics, custom solutions
+- **Performance monitoring**: Firebase Performance, custom metrics
+
+### FASE 3: Conferma e Approvazione
+- **Attendere feedback** utente sull'analisi
+- **Permettere iterazioni** e modifiche all'approccio architetturale
+- **Procedere SOLO** dopo approvazione esplicita dell'utente
+
+### FASE 4: Blueprint Implementation
+**Dopo approvazione**, creare automaticamente:
+
+1. **Struttura directory**: Cartelle app secondo blueprint analisi
+2. **File placeholder**: Tutti i file identificati nell'analisi (vuoti ma strutturati)
+3. **Cartella .ignore**: Per documentazione specifica del progetto
+4. **File base obbligatori**: pubspec.yaml, main.dart, README.md (con template appropriati)
+5. **Convenzioni di versioning**: Tutte le app iniziano dalla versione **0.1.0** e raggiungono la versione **1.0.0** solo al termine dello sviluppo quando considerate definitive
+
+### FASE 5: Context e Rules AI Specifiche
+**Per ogni app creata**, generare automaticamente:
+
+1. **File context.md** in cartella `.ignore/` del progetto:
+   - **Setup iniziale app**: Utilizzare template context setup (definito sotto)
+   - **Session transfer**: Per aggiornamenti stato utilizzare `@context_dump`
+2. **File rules_ai.md** in cartella `.ignore/` del progetto
+3. **Utilizzare template rules** specifico per tipo app (Business/Consumer/Utility/Integration)
+4. **Applicare regole critiche comuni** (emoji, versioning, environment)
+5. **Completare tutte le sezioni** del template senza lacune
+
+#### Cross-Reference Regole
+- **`@context_dump`**: Per trasferimento stato tra sessioni AI
+- **Regole critiche condivise**: Definite in sezione comune sotto
+
+## Template Context.md per Setup Iniziale App Flutter
+
+```markdown
+# Contesto Setup Iniziale - [Nome App]
+
+## Ambiente di Sviluppo Flutter
+- **Project Root**: {project-root}
+- **Git Root**: {project-root}
+- **Branch**: {branch-name}
+- **Flutter Version**: {flutter-version}
+- **Dart Version**: {dart-version}
+
+## Comandi Essenziali
+
+### Development Commands
+```bash
+# Setup e dipendenze
+flutter create {app-name}
+flutter pub get
+flutter pub upgrade
+
+# Development
+flutter run
+flutter run --debug
+flutter run --profile
+flutter run --release
+
+# Testing
+flutter test
+flutter test --coverage
+flutter drive --target=test_driver/app.dart
+
+# Build
+flutter build apk
+flutter build appbundle
+flutter build ios
+```
+
+### Git Operations
+```bash
+# Version control
+git checkout {branch-name}
+git add .
+git commit -m "feat: [descrizione]"
+git push origin {branch-name}
+```
+
+## App Setup
+- **App Type**: {app-type}
+- **Architecture**: {architecture-type}
+- **State Management**: Riverpod
+- **Database**: {database-choice}
+- **Authentication**: {auth-method}
+
+## Configurazioni Progetto
+- **Versioning**: Inizio 0.1.0, produzione 1.0.0
+- **Testing**: Valutazione specifica al termine sviluppo
+- **Documentation**: Rules AI specifiche per tipologia app
+- **Performance**: {performance-requirements}
+- **Offline Support**: {offline-requirements}
+
+## Packages Standard
+- **State Management**: flutter_riverpod
+- **Navigation**: go_router
+- **HTTP**: dio
+- **Local Storage**: {storage-choice}
+- **UI Components**: {ui-framework}
+
+## Backend Integration
+- **Firebase**: {firebase-services}
+- **Magento API**: {magento-endpoints}
+- **Authentication**: {oauth-provider}
+- **Push Notifications**: firebase_messaging
+
+## Deployment Targets
+- **Android**: Google Play Store
+- **iOS**: App Store
+- **Minimum SDK**: Android API {min-android-api}, iOS {min-ios-version}
+
+**NOTA**: Per aggiornamenti del context durante lo sviluppo, utilizzare `@context_dump`
+```
+
+## Regole Critiche Comuni (Shared Across All Rules)
+
+### REGOLE CRITICHE CONDIVISE
+Queste regole si applicano a **TUTTE** le attività di sviluppo Flutter e documentazione:
+
+#### 1. DIVIETO ASSOLUTO EMOJI
+**SCOPE**: Qualsiasi documentazione (README, CHANGELOG, rules_ai.md, context.md, report, commit messages)
+**ALTERNATIVA**: Marcatori testuali `[CRITICO]`, `[INFO]`, `[WARNING]` o formattazione Markdown
+
+#### 2. DIVIETO AGGIORNAMENTO VERSIONI AUTOMATICO
+**SCOPE**: `pubspec.yaml`, `CHANGELOG.md`, file versioning
+**WORKFLOW**: Testing completo → Conferma utente funzionalità → Autorizzazione esplicita → Aggiornamento
+
+#### 3. AMBIENTE DUAL (DEVELOPMENT/DEVICE)
+**DEVELOPMENT**: Comandi Flutter da project-root
+**DEVICE**: Testing via emulator/simulator/device fisico
+**SETUP**: Sempre specificare target device per testing
+
+#### 4. REFERENCE PACKAGES FIRST
+**PRIORITÀ**: Riutilizzo packages pub.dev consolidati prima di custom implementation
+**ANALISI**: Package analysis obbligatoria prima di sviluppo custom
+**DOCUMENTATION**: Reference esplicite a packages utilizzati
+
+### Template Integration
+Tutti i template (rules_ai.md, context.md) devono includere reference a queste regole critiche.
+
+## Template Analisi Obbligatorio Flutter
+
+```markdown
+# Analisi Architetturale Flutter: [Titolo App]
+
+## 1. Definizione del Problema
+[Riformulazione chiara e precisa del requisito utente]
+
+## 2. Contesto Attuale
+### 2.1 Architettura Flutter Target
+[Valutazione dimensione: Small (Simple), Medium (Clean), Large (Modular)]
+
+### 2.2 Packages Ecosystem
+[Packages pub.dev rilevanti per le funzionalità richieste]
+
+### 2.3 Integration Requirements
+[Backend APIs, servizi esterni, platform-specific features]
+
+## 3. Vincoli e Requisiti
+### 3.1 Requisiti Funzionali
+[Cosa deve fare esattamente l'app]
+
+### 3.2 Requisiti Non Funzionali
+[Performance, UX, offline capability, security]
+
+### 3.3 Vincoli Tecnici
+[Platform limitations, device compatibility, store policies]
+
+## 4. Alternative Architetturali
+### 4.1 Approccio Simple Architecture
+**Descrizione**: Widget-based con Riverpod per state management
+**Pro**: Rapido sviluppo, curva apprendimento bassa, manutenzione semplice
+**Contro**: Scalabilità limitata, testing complesso per app grandi
+**Stima**: [Giorni di sviluppo]
+**Complessità**: Bassa
+**Best for**: Prototipi, MVP, app con < 20 screen
+
+### 4.2 Approccio Clean Architecture
+**Descrizione**: Layer separation (Presentation/Domain/Data) con Riverpod
+**Pro**: Testabilità, scalabilità, separazione responsabilità
+**Contro**: Setup iniziale complesso, overhead per app semplici
+**Stima**: [Giorni di sviluppo]
+**Complessità**: Media-Alta
+**Best for**: App business, team development, long-term maintenance
+
+### 4.3 Approccio Modular Architecture
+**Descrizione**: Feature-based modules con shared packages
+**Pro**: Team scalability, code reuse, independent deployment
+**Contro**: Complessità architetturale, dependency management
+**Stima**: [Giorni di sviluppo]
+**Complessità**: Alta
+**Best for**: Enterprise apps, multiple teams, microservices backend
+
+## 5. Valutazione Comparativa
+### Criteri di Valutazione
+| Criterio          | Peso | Simple | Clean | Modular |
+|-------------------|------|--------|-------|---------|
+| Tempo sviluppo    | 25%  | Score  | Score | Score   |
+| Manutenibilità    | 20%  | Score  | Score | Score   |
+| Testabilità       | 20%  | Score  | Score | Score   |
+| Scalabilità       | 15%  | Score  | Score | Score   |
+| Learning Curve    | 10%  | Score  | Score | Score   |
+| Team Readiness    | 10%  | Score  | Score | Score   |
+
+### Scoring Finale
+[Calcolo pesato e vincitore]
+
+## 6. Raccomandazione
+**Architettura scelta**: [Nome]
+**Motivazione**: [Perché questa e non le altre]
+
+## 7. Blueprint Struttura
+```
+[AppName]/
+├── lib/
+│   ├── main.dart
+│   ├── core/
+│   │   ├── constants/
+│   │   ├── utils/
+│   │   └── theme/
+│   ├── features/
+│   │   └── [feature_name]/
+│   │       ├── data/
+│   │       ├── domain/
+│   │       └── presentation/
+│   ├── shared/
+│   │   ├── widgets/
+│   │   ├── services/
+│   │   └── providers/
+│   └── app/
+│       ├── router/
+│       └── providers/
+├── test/
+├── integration_test/
+├── assets/
+├── .ignore/
+│   ├── context.md
+│   └── rules_ai.md
+└── pubspec.yaml
+```
+
+## 8. Specifiche Implementative
+### 8.1 State Management Layer
+**Responsabilità**: Gestione stato app con Riverpod
+**Pattern**: Provider/StateNotifier pattern
+**Dipendenze**: flutter_riverpod, state_notifier
+
+### 8.2 Data Layer
+**Responsabilità**: Repository pattern per data access
+**Pattern**: Repository/DataSource pattern
+**Dipendenze**: dio, {database-choice}
+
+### 8.3 Presentation Layer
+**Responsabilità**: UI widgets e navigation
+**Pattern**: Widget composition, Consumer pattern
+**Dipendenze**: go_router, {ui-framework}
+
+## 9. Timeline Sviluppo
+### Fase 1: Setup & Core (X giorni)
+- Project setup, dependencies, core structure
+- Authentication flow setup
+- Basic navigation structure
+
+### Fase 2: Features Development (X giorni)
+- [Feature breakdown dettagliato per ogni funzionalità]
+
+### Fase 3: Integration & Polish (X giorni)
+- Backend integration, testing, UI polish
+
+**Totale**: X giorni
+
+## 10. Considerazioni Implementative
+### Performance
+[Flutter performance best practices, lazy loading, caching]
+
+### Security
+[Data encryption, secure storage, API security]
+
+### User Experience
+[Navigation patterns, loading states, error handling]
+
+### Platform Integration
+[Android/iOS specific features, permissions, native modules]
+
+### Testing Strategy
+[Recommendation per testing approach da valutare al termine sviluppo]
+```
+
+## Template Rules AI per Tipo App Flutter
+
+### Business App (eCommerce)
+```markdown
+# Regole operative per AI - App [Nome] (Business eCommerce)
+
+## Obiettivo
+[Scopo specifico: app business per vendita online, gestione ordini, catalogo prodotti]
+
+## 0. REGOLE CRITICHE CONDIVISE
+**RIFERIMENTO**: Seguire tutte le regole critiche comuni definite in `@rbsementi/sviluppo-setup-flutter`
+**PRINCIPALI**: No emoji, no aggiornamenti automatici versioni, ambiente DEVELOPMENT/DEVICE, packages-first
+
+## 1. Riutilizzo packages e pattern
+**Packages standard**: flutter_riverpod, go_router, dio, cached_network_image
+**UI Components**: Preferire Material Design 3 components
+**State Management**: Riverpod con StateNotifier per business logic
+
+## 2. eCommerce Features
+**Product Catalog**: Grid/List views, filters, search, categories
+**Shopping Cart**: Add/remove items, quantity management, persistence
+**Checkout Process**: Address, payment methods, order confirmation
+**User Account**: Registration, login, profile, order history
+
+## 3. Backend Integration
+**Magento GraphQL**: Product queries, customer data, orders
+**Firebase Services**: Authentication, Firestore for cart persistence, FCM
+**Payment Integration**: Stripe, PayPal, platform-specific payments
+**Image Handling**: Cached network images, lazy loading, compression
+
+## 4. State Management Architecture
+**Providers Structure**: AuthProvider, CartProvider, ProductProvider, OrderProvider
+**Data Persistence**: Cart state in local storage, user preferences
+**API State**: Loading/Success/Error states con proper error handling
+
+## 5. Navigation & UX
+**Navigation Flow**: Splash → Auth → Home → Product → Cart → Checkout → Confirmation
+**Deep Linking**: Product details, categories, user account sections
+**Offline Support**: Basic browsing, cart persistence, sync on connection
+
+## 6. Performance Requirements
+**Image Loading**: Progressive loading, caching, WebP support
+**List Performance**: Pagination, lazy loading, efficient rebuilds
+**Memory Management**: Proper disposal, image memory optimization
+**App Size**: Bundle size optimization, asset compression
+
+## 7. Security & Data
+**User Data**: Secure token storage, biometric authentication
+**Payment Security**: PCI compliance, secure payment flows
+**API Security**: Request signing, rate limiting handling
+**Data Validation**: Input sanitization, API response validation
+
+## 8. UI/UX Standards
+**Design System**: Material Design 3 with custom brand colors
+**Accessibility**: Screen reader support, sufficient contrast ratios
+**Responsive Design**: Multiple screen sizes, orientation handling
+**Loading States**: Skeleton screens, progress indicators, pull-to-refresh
+
+## 9. Platform Features
+**Android**: Adaptive icons, splash screens, ProGuard configuration
+**iOS**: App Store guidelines compliance, iOS-specific UI adaptations
+**Push Notifications**: Order updates, promotional campaigns, abandoned cart
+**Analytics**: User behavior tracking, conversion funnels, crash reporting
+
+## 10. Output Atteso
+[App business completa con catalogo, carrello, checkout, account utente, integrazione Magento]
+```
+
+### Consumer App
+```markdown
+# Regole operative per AI - App [Nome] (Consumer)
+
+## Obiettivo
+[Scopo specifico: app consumer per intrattenimento, social, gaming]
+
+## 0. REGOLE CRITICHE CONDIVISE
+**RIFERIMENTO**: Seguire tutte le regole critiche comuni definite in `@rbsementi/sviluppo-setup-flutter`
+**PRINCIPALI**: No emoji, no aggiornamenti automatici versioni, ambiente DEVELOPMENT/DEVICE, packages-first
+
+## 1. Riutilizzo packages e pattern
+**Packages standard**: flutter_riverpod, go_router, dio, shared_preferences
+**UI Framework**: Preferire design system custom per brand identity
+**Animations**: Flutter built-in animations, lottie per micro-interactions
+
+## 2. Consumer Features
+**Content Feed**: Infinite scroll, pull-to-refresh, content caching
+**User Interaction**: Like, share, comment, follow systems
+**Media Handling**: Image/video upload, compression, streaming
+**Social Features**: User profiles, connections, messaging
+
+## 3. Engagement & Retention
+**Push Notifications**: Engagement campaigns, real-time updates
+**Gamification**: Points, badges, achievements, leaderboards
+**Personalization**: Content recommendations, user preferences
+**Offline Content**: Cached content for offline browsing
+
+## 4. Performance Optimization
+**Media Performance**: Lazy loading, progressive images, video streaming
+**Memory Management**: Efficient list rendering, image disposal
+**Network Optimization**: Request batching, caching strategies
+**Animation Performance**: 60fps animations, smooth transitions
+
+## 5. Social Integration
+**Authentication**: Social login (Google, Facebook, Apple)
+**Sharing**: Native sharing, deep linking to content
+**Content Creation**: Camera integration, photo editing, filters
+**Community Features**: Groups, events, discussions
+
+## 6. Analytics & Monitoring
+**User Analytics**: Screen views, user flows, retention metrics
+**Performance Monitoring**: App crashes, ANRs, performance metrics
+**A/B Testing**: Feature flags, experiment tracking
+**Custom Events**: User actions, conversion tracking
+
+## 7. Content Management
+**Content Delivery**: CDN integration, progressive loading
+**Content Moderation**: Automated filtering, reporting systems
+**User Generated Content**: Upload validation, storage optimization
+**Search & Discovery**: Full-text search, content categorization
+
+## 8. Platform Optimization
+**Android**: Material You support, adaptive UI
+**iOS**: iOS design guidelines, platform-specific features
+**Accessibility**: VoiceOver, TalkBack, semantic labels
+**Localization**: Multi-language support, RTL layouts
+
+## 9. Monetization (if applicable)
+**In-App Purchases**: Premium features, subscriptions
+**Advertising**: Banner ads, interstitial ads, native ads
+**Analytics**: Revenue tracking, user lifetime value
+**Payment Processing**: Platform-specific payment methods
+
+## 10. Output Atteso
+[App consumer con content feed, interazioni social, media handling, engagement features]
+```
+
+### Utility App
+```markdown
+# Regole operative per AI - App [Nome] (Utility)
+
+## Obiettivo
+[Scopo specifico: app utility per produttività, tools, servizi specifici]
+
+## 0. REGOLE CRITICHE CONDIVISE
+**RIFERIMENTO**: Seguire tutte le regole critiche comuni definite in `@rbsementi/sviluppo-setup-flutter`
+**PRINCIPALI**: No emoji, no aggiornamenti automatici versioni, ambiente DEVELOPMENT/DEVICE, packages-first
+
+## 1. Riutilizzo packages e pattern
+**Packages standard**: flutter_riverpod, shared_preferences, sqflite/hive
+**UI Design**: Material Design con focus su usabilità e chiarezza
+**Local Storage**: Preferire storage locale per dati utente e configurazioni
+
+## 2. Utility Features
+**Core Functionality**: Funzionalità principale dell'utility
+**Settings Management**: Configurazioni utente, preferenze, personalizzazioni
+**Data Management**: Import/export dati, backup, sincronizzazione
+**Quick Actions**: Shortcuts, widgets, automazioni
+
+## 3. Performance & Efficiency
+**Battery Optimization**: Background processing minimale
+**Storage Efficiency**: Compressione dati, pulizia automatica
+**Memory Usage**: Gestione efficiente memoria per operazioni intensive
+**Startup Time**: Avvio rapido, lazy loading features non essenziali
+
+## 4. Data Handling
+**Local Database**: SQLite/Hive per storage strutturato
+**File Management**: Read/write file system, permissions handling
+**Data Export**: CSV, JSON, PDF export capabilities
+**Data Backup**: Cloud backup opzionale, local backup
+
+## 5. User Experience
+**Intuitive UI**: Interfaccia chiara e immediata
+**Keyboard Shortcuts**: Shortcuts per power users
+**Gesture Support**: Swipe actions, pinch-to-zoom
+**Dark Mode**: Support tema scuro/chiaro
+
+## 6. Platform Integration
+**Native Features**: Camera, contacts, calendar integration
+**File System**: Document picker, file sharing
+**Notifications**: Local notifications per promemoria
+**Widgets**: Home screen widgets per quick access
+
+## 7. Offline Capability
+**Offline First**: Funzionalità complete offline
+**Data Sync**: Sincronizzazione quando disponibile connessione
+**Conflict Resolution**: Gestione conflitti dati
+**Cache Management**: Gestione intelligente cache
+
+## 8. Security & Privacy
+**Data Encryption**: Encryzione dati sensibili
+**Permission Management**: Minimal permissions required
+**Privacy Controls**: Opzioni privacy utente
+**Secure Storage**: Keychain/Keystore per dati critici
+
+## 9. Customization
+**Themes**: Personalizzazione UI
+**Configuration**: Settings avanzate per power users
+**Extensibility**: Plugin system se applicabile
+**Accessibility**: Support completo accessibility features
+
+## 10. Output Atteso
+[App utility funzionale con core features, gestione dati locale, UX ottimizzata]
+```
+
+### Integration App
+```markdown
+# Regole operative per AI - App [Nome] (Integration)
+
+## Obiettivo
+[Scopo specifico: app integration per connessione sistemi esterni, enterprise, API-heavy]
+
+## 0. REGOLE CRITICHE CONDIVISE
+**RIFERIMENTO**: Seguire tutte le regole critiche comuni definite in `@rbsementi/sviluppo-setup-flutter`
+**PRINCIPALI**: No emoji, no aggiornamenti automatici versioni, ambiente DEVELOPMENT/DEVICE, packages-first
+
+## 1. Riutilizzo packages e pattern
+**Packages standard**: dio, connectivity_plus, flutter_secure_storage
+**API Integration**: REST/GraphQL clients, request/response interceptors
+**Authentication**: OAuth 2.0, JWT tokens, refresh token handling
+
+## 2. API Integration Architecture
+**HTTP Client**: Dio con interceptors per auth, logging, error handling
+**Response Caching**: Intelligent caching strategy per performance
+**Rate Limiting**: Request throttling, queue management
+**Error Handling**: Comprehensive error handling e retry logic
+
+## 3. Data Synchronization
+**Sync Strategy**: Real-time, periodic, manual sync options
+**Conflict Resolution**: Merge strategies per data conflicts
+**Offline Queue**: Queue requests quando offline
+**Data Mapping**: Entity mapping tra API e local models
+
+## 4. Authentication & Security
+**OAuth Integration**: Provider-specific authentication flows
+**Token Management**: Secure storage, automatic refresh
+**API Security**: Request signing, certificate pinning
+**Data Encryption**: In-transit e at-rest encryption
+
+## 5. Background Processing
+**Background Sync**: Periodic data synchronization
+**Push Notifications**: Real-time updates via FCM
+**Queue Management**: Background task queue processing
+**Scheduler**: Scheduled tasks per sync automatico
+
+## 6. Error Handling & Monitoring
+**API Errors**: Comprehensive error classification
+**Network Issues**: Connectivity handling, retry strategies
+**Logging**: Detailed logging per debugging
+**Monitoring**: Performance e error tracking
+
+## 7. Configuration Management
+**Environment Config**: Dev/staging/prod configurations
+**Feature Flags**: Runtime feature toggling
+**API Endpoints**: Configurable endpoints
+**Connection Settings**: Timeout, retry policies
+
+## 8. Data Transformation
+**Model Mapping**: API response to local model conversion
+**Data Validation**: Input/output validation
+**Format Conversion**: JSON/XML/other format handling
+**Business Logic**: Data transformation rules
+
+## 9. Integration Testing
+**Mock Services**: API mocking per testing
+**Integration Tests**: End-to-end API testing
+**Performance Tests**: Load testing, response time monitoring
+**Error Scenarios**: Network failures, API errors testing
+
+## 10. Output Atteso
+[App integration con sync robusto, error handling completo, monitoring capabilities]
+```
+
+## Best Practices Implementative Flutter
+
+### Analisi
+- **Sempre riutilizzo packages** prima di implementazione custom
+- **Dimensione progetto valutata** prima di scegliere architettura
+- **Multiple alternative architetturali** con scoring oggettivo
+- **Timeline realistiche** con buffer appropriato per learning curve
+
+### Blueprint
+- **Separazione responsabilità** netta tra layers/features
+- **Naming convention** consistente con Dart/Flutter standards
+- **Dependencies minime** e versioning locked
+- **Extensibility** considerata fin dall'inizio
+- **Versioning standardizzato**: 0.x.x per sviluppo, 1.x.x per app definitive
+
+### Rules AI
+- **Specifiche actionable** per implementazione Flutter
+- **Reference esplicite** a packages e pattern quando possibile
+- **Error handling** e edge cases inclusi
+- **Performance requirements** quantificabili e testabili per mobile
+- **Applicare regole critiche comuni**: Riferimento alla sezione condivisa sopra
+
+## REGOLE CRITICHE: Dettaglio Versioning e Changelog Flutter
+
+**NESSUN aggiornamento di versione o CHANGELOG può essere effettuato senza autorizzazione esplicita dell'utente.**
+
+### Workflow Obbligatorio per Version Updates
+1. **DIVIETO ASSOLUTO**: Non aggiornare mai `pubspec.yaml` version o `CHANGELOG.md` automaticamente
+2. **Testing Prima**: Completare tutto il testing su device/emulator e verificare che le feature siano effettivamente funzionanti
+3. **Conferma Utente**: Ottenere autorizzazione esplicita dall'utente con frase tipo: "Posso aggiornare alla versione X.Y.Z?"
+4. **SOLO dopo autorizzazione**: Procedere con gli aggiornamenti dei file
+
+### Files Subject a Questa Regola
+- **`pubspec.yaml`** → campo `version`
+- **`CHANGELOG.md`** → nuove entries
+- **`.ignore/context.md`** → riferimenti versione
+- **`README.md`** → se presente, sezione versione
+
+### Motivazioni Critiche
+- **Prevenzione false documentazioni**: Non documentare features che non sono testate su device
+- **Integrità del versioning**: Mantenere coerenza tra codice e versione dichiarata
+- **Process control**: L'utente deve mantenere controllo sui release
+- **Device testing verification**: Le features vanno TESTATE su device reali prima di essere dichiarate complete
+
+## Convenzioni di Versioning Flutter
+
+### Standard di Numerazione
+**Tutte le app seguono la convenzione Semantic Versioning con questa interpretazione specifica:**
+
+- **0.x.x**: App in sviluppo, non ancora definitive
+  - `0.1.0`: Prima implementazione funzionante
+  - `0.2.0`: Aggiunta nuove features o modifiche significative
+  - `0.x.1`: Correzioni bug e piccoli miglioramenti
+
+- **1.x.x**: App definitive, pronte per produzione/store
+  - `1.0.0`: Prima versione stabile e completa
+  - `1.1.0`: Nuove features mantenendo compatibilità
+  - `1.0.1`: Correzioni bug in versione stabile
+
+### Criteri per il Passaggio da 0.x.x a 1.0.0
+Un'app può passare alla versione **1.0.0** solo quando soddisfa TUTTI i seguenti criteri:
+
+1. **Funzionalità complete**: Tutti i requisiti MVP implementati
+2. **Testing completo**: Testato su device Android e iOS reali
+3. **Documentation complete**: Rules AI e context.md aggiornati
+4. **Code quality**: Rispetta Flutter/Dart linting rules
+5. **Performance validated**: App fluida su device target
+6. **Store ready**: Pronta per submission su Google Play/App Store
+7. **Security review**: Validazione sicurezza e permissions completata
+
+### Files da Aggiornare per Versioning
+Per ogni cambio di versione, aggiornare **sempre**:
+- `pubspec.yaml` → campo `version`
+- `.ignore/context.md` → riferimenti alla versione
+- `README.md` → se presente, sezione versione
+
+### Template File Versioning
+Nei template dei file base, utilizzare sempre **versione 0.1.0** come starting point:
+
+```yaml
+# pubspec.yaml template
+version: 0.1.0+1
+```
+
+## Output Garantiti
+
+Dopo aver completato questo workflow, l'utente avrà:
+
+1. **Analisi completa** con raccomandazione architetturale giustificata
+2. **Informazioni ambiente** raccolte via modalità interattiva
+3. **Context.md** con setup DEVELOPMENT/DEVICE personalizzato
+4. **Struttura app** con file placeholder pronti
+5. **Rules AI specifiche** per tipologia app
+6. **Setup completo** pronto per inizio sviluppo immediato Flutter
+
+## Maintenance e Evolution
+
+Questa regola deve essere aggiornata quando:
+- **Nuovi packages** emergono nell'ecosistema Flutter/Dart
+- **Template analisi** evolvono con l'esperienza mobile
+- **Nuovi tipi di app** vengono standardizzati
+- **Workflow si dimostra** inefficiente o lacunoso
+- **Setup ambiente** cambia (Android Studio, Flutter versions, etc.)
+
+L'obiettivo è mantenere un processo **ripetibile, scalabile e di qualità** che garantisca consistenza architetturale across tutte le nuove app Flutter, con pieno controllo dell'ambiente di sviluppo mobile DEVELOPMENT/DEVICE.

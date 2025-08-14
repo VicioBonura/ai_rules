@@ -1,0 +1,33 @@
+---
+description: Tecniche di debug per temi Magento 2
+globs: 
+alwaysApply: false
+---
+# Debugging di temi in Magento 2
+## Istruzioni
+Per il debug di temi Magento 2:
+1. Abilita la modalità sviluppatore:
+    - bin/magento deploy:mode:set developer
+2. Abilita log dettagliati:
+    - bin/magento config:set dev/debug/debug_logging 1
+3. Per template hints:
+    - Admin > Stores > Configuration > Advanced > Developer > Debug > Enable Template Path Hints for Storefront
+4. Per debug layout XML:
+    - bin/magento dev:debug:layout catalag_product_view
+5. Per identificare blocchi/container:
+    - <?php echo get_class($block) ?>
+    - <?php echo $block->getNameInLayout() ?>
+6. Per ispezionare dati:
+    - <?php var_dump($block->getData()) ?>
+7. Per il debug CSS/LESS:
+    - Abilita source maps in developer mode
+8. Per il debug JavaScript:
+    - usa 'console.log()' e Chrome DevTools
+    - set dev/js/minify_files to 0
+9. Controlla i log in var/log/
+    - system.log
+    - exception.log
+    - debug.log
+10. Utilizza magerun per strumenti di debug avanzati
+11. Controlla in Admin > System > Tools > Compilation Status
+12. Usa xdebug per debug PHP avanzato

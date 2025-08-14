@@ -1,0 +1,151 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+# Documentazione Classe PHP - Analisi Dettagliata
+
+## Obiettivo
+Generare documentazione dettagliata e discorsiva per una singola classe PHP seguendo il pattern enterprise utilizzato per TemplateEngine.php e PdfGenerator.php.
+
+## Trigger
+`@rbsementi/documentazione-classe [path/to/file.php]`
+
+## Processo di Analisi
+
+### 1. Preparazione Iniziale
+- Leggere completamente il file target specificato
+- Identificare il modulo di appartenenza e la tipologia (Infrastructure/Business/Integration)
+- Cercare nel codebase tutti i riferimenti e usage della classe (grep_search per nome classe)
+- Identificare moduli business che utilizzano la classe se è Infrastructure
+- Analizzare il context del modulo tramite file .ignore/context.md se presente
+
+### 2. Ricerca Usage e Dipendenze
+- Utilizzare codebase_search per trovare tutti gli utilizzi della classe
+- Identificare i pattern di utilizzo nei business modules
+- Mappare le dipendenze in entrata e in uscita
+- Distinguere tra metodi attivamente utilizzati e disponibili per future
+
+### 3. Struttura del Report
+
+#### Header del Report
+```markdown
+# Analisi Dettagliata [ClassName].php - [ModuleName]
+
+## Panoramica Architetturale
+
+[Descrizione del ruolo della classe nel sistema, pattern implementati, Service Contracts, integrazione con altri moduli]
+
+---
+```
+
+#### Analisi Metodi per Sezioni Logiche
+Raggruppare i metodi in sezioni semantiche come:
+- **Constructor e Initialization**
+- **Service Contract Interface** (se implementa interface)
+- **Core Processing/Business Logic**
+- **Validation e Security** 
+- **Utility e Support**
+- **API Information**
+- **Output Management** (se applicabile)
+- **Lifecycle Management**
+
+#### Per Ogni Metodo
+```markdown
+### `metodName(parametri): returnType`
+**Funzione**: [Descrizione specifica della funzione]  
+**Invocato da**: [Classi/moduli che chiamano questo metodo]  
+**Dipendenze**: [Altri metodi/servizi utilizzati]  
+**Output**: [Tipo e descrizione dell'output]  
+**Utilizzo Attuale**: [ATTIVAMENTE UTILIZZATO/NON UTILIZZATO/UTILIZZATO INTERNAMENTE + dettagli]  
+
+[Paragrafo discorsivo che spiega il flusso di lavoro, la logica implementata, le considerazioni di design, l'integrazione con altri componenti]
+```
+
+### 4. Sezioni Obbligatorie del Report
+
+#### Integrazione con Moduli Business
+- Documentare come i business modules utilizzano la classe
+- Workflow specifici implementati
+- Configurazioni utilizzate
+- Pattern architetturali identificati
+
+#### Considerazioni Performance e Scalabilità
+- Metriche implementate
+- Monitoring disponibile
+- Security features
+- Scalabilità enterprise
+
+#### Estensibilità Future
+- Pattern di integrazione per nuovi business modules
+- Enhancement considerations
+- API expansion possibilities
+
+#### Conclusioni Architetturali
+- Valutazione del design
+- Ruolo nel sistema complessivo
+- Preparazione per scaling future
+
+### 5. Output del Report
+
+#### Naming Convention
+File salvato in: `[module_path]/.ignore/Docs/[ClassName]_analysis.md`
+
+#### Metadata Footer
+```markdown
+---
+
+**Report Generato**: [YYYY-MM-DD]  
+**Analisi**: [ClassName] v[version] + [Business Module] Integration v[version]  
+**Coverage**: [N] metodi analizzati, workflow production documented  
+**Security**: [Security features identificate]  
+**Performance**: [Performance features identificate]
+```
+
+## Regole di Scrittura
+
+### Stile Documentazione
+- **Lingua**: Italiano tecnico professionale
+- **Tono**: Discorsivo ma preciso, enterprise-grade
+- **Formato**: Markdown con struttura consistente
+- **Emoji**: DIVIETO ASSOLUTO di utilizzare emoji nella documentazione
+
+### Analisi Tecnica
+- Ogni metodo deve avere paragrafo discorsivo dedicato
+- Distinguere chiaramente tra metodi utilizzati e disponibili
+- Includere considerazioni di design e architettura
+- Documentare pattern di integrazione identificati
+
+### Ricerca Codebase
+- Utilizzare grep_search per trovare usage esatti
+- Utilizzare codebase_search per context semantico
+- Analizzare business modules che utilizzano infrastructure classes
+- Distinguere tra usage diretto e tramite DI
+
+### Quality Assurance
+- Verificare completezza analisi di tutti i metodi pubblici
+- Assicurare coverage delle dipendenze principali
+- Validare accuratezza delle informazioni di utilizzo
+- Mantenere consistenza con pattern documentazione esistente
+
+## Pattern di Esecuzione
+
+1. **Read Target File**: Lettura completa del file specificato
+2. **Usage Research**: Ricerca parallel di tutti gli utilizzi nel codebase
+3. **Context Analysis**: Analisi del modulo e delle integrazioni
+4. **Method Grouping**: Raggruppamento metodi in sezioni logiche
+5. **Detailed Analysis**: Analisi dettagliata metodo per metodo
+6. **Integration Study**: Studio integrazione con business modules
+7. **Report Generation**: Generazione report completo
+8. **Quality Check**: Verifica completezza e accuratezza
+
+## Esempio di Utilizzo
+```
+@rbsementi/documentazione-classe app/code/Droplet/PdfBase/Model/TemplateEngine.php
+```
+
+Questo genererà:
+- Analisi completa di TemplateEngine.php
+- Report salvato in app/code/Droplet/PdfBase/.ignore/Docs/TemplateEngine_analysis.md
+- Coverage di tutti i 22 metodi con analisi dettagliata
+- Studio integrazione con moduli business esistenti

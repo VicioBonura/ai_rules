@@ -1,0 +1,9 @@
+---
+description: Accesso alla CLi del progetto per eseguire comandi
+globs: 
+alwaysApply: false
+---
+Il progetto è containerizzato, quindi per accedere alla bash è necessario:
+
+1. spostare il prompt del terminale al percorso "/home/enzo/docker-compose/rbsementi.local"
+2. eseguire il comando "docker exec -it rbsementilocal_php-magento bash -c <comando_da_eseguire>"

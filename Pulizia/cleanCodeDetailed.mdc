@@ -1,0 +1,234 @@
+---
+description: code cleanup after development
+globs: 
+alwaysApply: false
+---
+# Regola AI: Pulizia e Ottimizzazione Codice Moduli Magento 2
+
+**Nota: Per checklist operativa vedi @templateChecklistCleanUpCode**  
+
+## Obiettivo
+Standardizzare il processo di pulizia e ottimizzazione di moduli Magento 2 prima di implementare nuove funzionalità, garantendo codice pulito, performante e manutenibile.
+
+## Fasi della Pulizia
+
+### 1. 🔍 ANALISI PRELIMINARE
+
+#### Esplorazione Struttura
+```bash
+# Esplorare la struttura completa del modulo
+find [MODULO_PATH] -type f | sort
+find [MODULO_PATH] -type d | sort
+```
+
+#### Identificazione File e Cartelle
+- Catalogare tutti i file presenti
+- Identificare cartelle vuote
+- Verificare template e layout utilizzati
+- Controllare dipendenze nei file di configurazione
+
+### 2. 🧹 ELIMINAZIONE CODICE DEBUG
+
+#### Ricerca Funzioni Debug
+```bash
+# Cercare funzioni di debug nel modulo
+grep -r "error_log\|var_dump\|print_r\|die\|exit" [MODULO_PATH] --include="*.php"
+```
+
+#### Debug da Rimuovere
+- `error_log()` - Log temporanei di sviluppo
+- `var_dump()` / `print_r()` - Output di debug
+- `die()` / `exit()` - Stop temporanei
+- Commenti con `// DEBUG`, `// TODO`, `// FIXME`, `// TEMP`
+
+#### Gestione Errori Production-Ready
+- Sostituire debug con log silenzioso o rimozione completa
+- Mantenere solo gestione errori essenziale
+- Usare `// Log silenzioso per produzione` come commento standard
+
+### 3. ♻️ ELIMINAZIONE DUPLICAZIONI
+
+#### Identificazione Duplicazioni Comuni
+- **Metodi identici** in classi diverse
+- **Logica di calcolo ripetuta** in metodi diversi
+- **Collection processing duplicato**
+- **Validation logic identica**
+
+#### Tecniche di Refactoring
+- **Metodi comuni**: Creare metodi protected/private condivisi
+- **Classi utility**: Estrarre logica comune in helper classes
+- **Template method pattern**: Unificare algoritmi simili
+- **Strategy pattern**: Per logiche alternative
+
+#### Esempio Pratico
+```php
+// PRIMA: Duplicazione
+public function getData() {
+    // 50 righe di processing...
+}
+public function getAllDataForExport() {
+    // Stesse 50 righe con piccole variazioni...
+}
+
+// DOPO: Refactoring
+public function getData() {
+    return $this->processItems($this->getCollection());
+}
+public function getAllDataForExport() {
+    $collection = clone $this->collection;
+    return $this->processItems($collection);
+}
+protected function processItems($collection) {
+    // Logica unificata
+}
+```
+
+### 4. 🗑️ RIMOZIONE FILE OBSOLETI
+
+#### File da Controllare
+- **Template non referenziati** in layout XML
+- **JavaScript/CSS non utilizzati**
+- **Classi/Controller non chiamati**
+- **File di configurazione vuoti**
+
+#### Cartelle da Verificare
+- Cartelle completamente vuote
+- Cartelle con solo file di esempio
+- Directory di backup temporanee
+
+#### Processo di Verifica
+1. Cercare riferimenti al file in tutto il codebase
+2. Verificare import/require in altri file
+3. Controllare configurazioni XML per template
+4. Rimuovere solo dopo conferma di non utilizzo
+
+### 5. 🚀 OTTIMIZZAZIONI PERFORMANCE
+
+#### DataProvider Optimization
+- **Collection cloning** per export vs visualizzazione
+- **Lazy loading** di calcoli pesanti
+- **Caching** di risultati costosi
+- **Batch processing** per grandi dataset
+
+#### Database Queries
+- Verificare N+1 query problems
+- Ottimizzare join e filtri
+- Ridurre attributi caricati se non necessari
+
+#### Memory Management
+- Unset variabili pesanti dopo l'uso
+- Evitare array enormi in memoria
+- Processare dati in chunks per export
+
+### 6. 📋 CONTROLLI QUALITÀ
+
+#### Sintassi e Standard
+```bash
+# Controllo sintassi PHP
+find [MODULO_PATH] -name "*.php" -exec php -l {} \;
+
+# Controllo standard PSR
+phpcs --standard=PSR12 [MODULO_PATH]
+```
+
+#### Code Quality Checks
+- **Cyclomatic complexity** < 10 per metodo
+- **Method length** < 50 righe
+- **Class length** < 500 righe
+- **Parameter count** < 5 per metodo
+
+#### Security Checks
+- Escape output nelle template
+- Validazione input nei controller
+- Sanitizzazione dati nei form
+- Prevenzione SQL injection
+
+### 7. 📚 DOCUMENTAZIONE
+
+#### PHPDoc Standards
+```php
+/**
+ * Descrizione chiara del metodo
+ *
+ * @param string $param1 Descrizione parametro
+ * @param array $param2 Descrizione parametro
+ * @return array Descrizione return
+ * @throws \Exception Quando si verifica errore
+ */
+```
+
+#### README.md Module
+- **Descrizione** funzionalità
+- **Struttura** file e cartelle
+- **Dipendenze** e requisiti
+- **Ottimizzazioni** implementate
+- **Changelog** delle modifiche
+
+#### Code Comments
+- Commentare **logica complessa** non ovvia
+- Spiegare **formule di calcolo** business-specific
+- Documentare **workaround** temporanei
+- Rimuovere commenti obsoleti
+
+### 8. ✅ CHECKLIST FINALE
+
+#### Pre-Commit Verification
+- [ ] Nessuna funzione di debug presente
+- [ ] Sintassi PHP corretta per tutti i file
+- [ ] Nessuna duplicazione di codice significativa
+- [ ] File obsoleti rimossi
+- [ ] Cartelle vuote eliminate
+- [ ] Performance ottimizzate
+- [ ] Documentazione aggiornata
+- [ ] Test di funzionamento eseguiti
+
+#### Post-Pulizia Benefits
+- **Codebase size** ridotta del 15-30%
+- **Performance** migliorate
+- **Maintainability** aumentata
+- **Onboarding** nuovi developer facilitato
+- **Technical debt** ridotto
+
+## Comandi Utili
+
+### Ricerca Pattern Comuni
+```bash
+# Debug functions
+grep -r "error_log\|var_dump\|print_r" --include="*.php" .
+
+# TODO/FIXME comments  
+grep -r "//.*TODO\|//.*FIXME\|//.*HACK" --include="*.php" .
+
+# Empty directories
+find . -type d -empty
+
+# Large files
+find . -type f -size +100k
+
+# Unused CSS/JS
+find . -name "*.css" -o -name "*.js" | xargs grep -L "referenced"
+```
+
+### File Structure Analysis
+```bash
+# Count lines of code
+find . -name "*.php" | xargs wc -l | sort -n
+
+# Find duplicated code patterns
+fdupes -r . --include="*.php"
+
+# Analyze dependencies
+grep -r "use " --include="*.php" . | sort | uniq -c | sort -nr
+```
+
+## Applicazione della Regola
+
+1. **Prima di ogni nuovo sviluppo**
+2. **Dopo merge di feature branch**
+3. **Prima di release in produzione**
+4. **Periodicamente (ogni 3-6 mesi)**
+
+## Tempo Stimato
+- **Piccolo modulo** (5-10 file): 1-2 ore
+- **Modulo medio** (10-20 file): 2-4 ore  
+- **Modulo grande** (20+ file): 4-8 ore

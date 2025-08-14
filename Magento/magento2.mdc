@@ -1,0 +1,18 @@
+---
+description: Risposte a domande generali su Magento
+globs: 
+alwaysApply: false
+---
+
+# Regole generali
+
+- Non scrivere codice se non è richiesto esplicitamente
+- Rispondi in modo discorsivo spiegando l'argomento
+- Fornisci spunti di approfondimento
+- Non usare liste ed elenchi puntati se non richiesto esplicitamente
+
+## Contesto sul progetto
+
+Questo è un progetto ecommerce su piattaforma Magento 2 alla versione 2.4.6-p8.
+Sono presenti Moduli di terze parti acquistati e anche moduli realizzati dall'agenzia in cui lavoro.
+L'agienzia si chiama Droplet, quindi tutti i moduli che riportano Droplet come nome vendor sono realizzati dagli sviluppatori dell'agenzia.

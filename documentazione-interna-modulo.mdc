@@ -1,0 +1,245 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+# Documentazione Interna Modulo - Analisi Completa
+
+## Obiettivo
+Generare documentazione completa per un intero modulo Magento, includendo README.md descrittivo e analisi dettagliata di tutte le classi PHP del modulo.
+
+## Trigger
+`@rbsementi/documentazione-interna-modulo [path/to/module]`
+
+## Processo di Documentazione
+
+### 1. Preparazione Struttura
+- Verificare se la cartella `.ignore/Docs` esiste nel modulo, crearla se necessario
+- Analizzare la struttura del modulo target
+- Identificare tutti i file PHP nelle directory: Model/, Service/, Api/, Helper/, Controller/, Block/, Observer/, Plugin/, Console/
+- Leggere file di context esistenti (.ignore/context.md, .ignore/rules_ai.md) se presenti
+
+### 2. Analisi Modulo
+- Leggere composer.json per identificare nome, versione, dipendenze
+- Leggere module.xml per configurazione modulo
+- Analizzare etc/di.xml per dependency injection setup
+- Identificare tipologia modulo (Infrastructure/Business/Integration)
+- Mappare relazioni con altri moduli del sistema
+
+### 3. Generazione README.md Modulo
+
+#### Struttura README.md
+Il file deve essere salvato in: `[module_path]/.ignore/Docs/README.md`
+
+```markdown
+# [ModuleName] - Documentazione Interna
+
+## Panoramica del Modulo
+
+[Descrizione completa del modulo, scopo, ruolo nel sistema]
+
+### Informazioni Generali
+- **Tipologia**: [Infrastructure/Business/Integration]
+- **Versione**: [version da module.xml]
+- **Namespace**: [Vendor\ModuleName]
+- **Dipendenze**: [lista dipendenze da composer.json]
+
+### Architettura e Componenti
+
+#### Service Contracts
+[Lista delle API interface implementate]
+
+#### Modelli Principali
+[Lista delle classi Model/ con breve descrizione]
+
+#### Servizi e Helper
+[Lista delle classi Service/ e Helper/ con breve descrizione]
+
+#### Controller e UI
+[Lista dei Controller/ e Block/ se presenti]
+
+### Integrazione Sistema
+
+#### Moduli Dipendenti
+[Lista moduli che dipendono da questo]
+
+#### Moduli Utilizzati
+[Lista moduli utilizzati da questo]
+
+#### Pattern Architetturali
+[Pattern implementati: Service Contract, Plugin, Observer, etc.]
+
+## Documentazione Classi
+
+### Classi Infrastructure
+[Link alle analisi delle classi infrastructure]
+
+### Classi Business Logic
+[Link alle analisi delle classi business]
+
+### Classi Support
+[Link alle analisi delle classi di supporto]
+
+## Configurazione e Setup
+
+### Dependency Injection
+[Panoramica configurazione DI principale]
+
+### Configurazioni Disponibili
+[System configuration disponibili]
+
+### Virtual Types
+[Virtual Types definiti nel modulo]
+
+## Utilizzo e Best Practices
+
+### Pattern di Utilizzo Consigliati
+[Come altri moduli dovrebbero utilizzare questo modulo]
+
+### Esempi di Integrazione
+[Esempi pratici di utilizzo]
+
+### Considerazioni Performance
+[Aspetti performance da considerare]
+
+## Estensibilità
+
+### Plugin Points
+[Punti di estensione tramite plugin]
+
+### Eventi Esposti
+[Eventi dispatched dal modulo]
+
+### API Extension Points
+[Service Contract extension possibilities]
+
+---
+
+**Documentazione Generata**: [YYYY-MM-DD]  
+**Modulo**: [ModuleName] v[version]  
+**Coverage**: [N] classi documentate  
+**Tipologia**: [Infrastructure/Business/Integration]
+```
+
+### 4. Analisi Classi Individuali
+
+#### Identificazione File PHP
+Scansionare ricorsivamente le directory:
+- `Model/` - Modelli di dominio, repository, data management
+- `Service/` - Service layer, business logic orchestration  
+- `Api/` - Service contracts, interface definitions
+- `Helper/` - Utility classes, configuration helpers
+- `Controller/` - Web controllers, admin controllers
+- `Block/` - Template blocks, UI components
+- `Observer/` - Event observers
+- `Plugin/` - Plugin implementations
+- `Console/` - CLI commands
+
+#### Applicazione Regola Classe
+Per ogni file PHP identificato:
+1. Applicare `@rbsementi/documentazione-classe [file_path]`
+2. Attendere completamento analisi
+3. Verificare generazione report in .ignore/Docs/
+4. Aggiornare link nel README.md
+
+#### Naming Convention Link
+Nel README.md utilizzare questo formato:
+```markdown
+- **[ClassName]** - [Breve descrizione] → [Link all'analisi](./[ClassName]_analysis.md)
+```
+
+### 5. Coordinamento Esecuzione
+
+#### Sequenza Operazioni
+1. **Scan Module Structure**: Identificazione completa file PHP
+2. **Create Docs Directory**: Creazione .ignore/Docs/ se necessaria
+3. **Analyze Context**: Lettura file context esistenti
+4. **Generate README Template**: Creazione struttura README.md
+5. **Process Classes**: Applicazione documentazione-classe per ogni file
+6. **Update README Links**: Aggiornamento link alle analisi generate
+7. **Final Review**: Verifica completezza documentazione
+
+#### Gestione Dipendenze
+- Attendere completamento di ogni analisi classe prima di procedere
+- Verificare generazione corretta dei file di analisi
+- Aggiornare progressivamente i link nel README.md
+- Gestire eventuali errori di analisi classe
+
+### 6. Organizzazione Output
+
+#### Struttura Directory
+```
+[ModulePath]/.ignore/Docs/
+├── README.md (overview modulo + link)
+├── [ClassName1]_analysis.md
+├── [ClassName2]_analysis.md
+└── ...
+```
+
+#### Categorizzazione Classi
+Nel README.md organizzare per:
+- **Core Infrastructure**: Api/, Model/ principali
+- **Service Layer**: Service/, Helper/
+- **User Interface**: Controller/, Block/
+- **Integration**: Observer/, Plugin/, Console/
+
+## Regole di Esecuzione
+
+### Parallel Processing
+- NON eseguire analisi classi in parallelo (potrebbero interferire)
+- Processare sequenzialmente per garantire completezza
+- Attendere completamento di ogni step prima del successivo
+
+### Error Handling
+- Se analisi di una classe fallisce, continuare con le altre
+- Documentare classi non analizzate nel README.md
+- Fornire log dettagliato di eventuali problemi
+
+### Quality Assurance
+- Verificare che ogni classe identificata abbia analisi corrispondente
+- Controllare correttezza dei link nel README.md
+- Validare completezza informazioni modulo
+
+## Pattern di Utilizzo
+
+### Modulo Infrastructure
+```
+@rbsementi/documentazione-interna-modulo app/code/Droplet/PdfBase
+```
+
+Questo genererà:
+- README.md in app/code/Droplet/PdfBase/.ignore/Docs/
+- Analisi di tutte le classi (TemplateEngine, PdfGenerator, etc.)
+- Link organizzati per tipologia classe
+- Overview architetturale completa
+
+### Modulo Business
+```
+@rbsementi/documentazione-interna-modulo app/code/Droplet/PickingList  
+```
+
+Questo genererà:
+- README.md con focus su business logic
+- Analisi Service, DataCollector, Controller
+- Documentazione integrazione con moduli infrastructure
+- Pattern di utilizzo per altri business modules
+
+## Note Implementazione
+
+### Stile Documentazione
+- Mantenere consistenza con pattern esistente
+- Utilizzare linguaggio tecnico professionale italiano
+- DIVIETO ASSOLUTO di emoji nella documentazione
+- Formato Markdown strutturato e linkabile
+
+### Ricerca Intelligente
+- Utilizzare grep_search per mappare utilizzi cross-module
+- Utilizzare codebase_search per context architetturale
+- Analizzare pattern di integrazione tra moduli
+- Identificare dipendenze bidirezionali
+
+### Maintenance
+- Struttura README.md deve essere facilmente aggiornabile
+- Link relativi per portabilità documentazione
+- Metadata per tracking versioni e coverage
+- Foundation per automation future

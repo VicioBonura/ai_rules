@@ -1,0 +1,54 @@
+---
+description: Regole per lo sviluppo e deployment di temi in Magento 2
+globs: 
+alwaysApply: false
+---
+# Temi in Magento 2
+
+## Istruzioni
+Quando lavori con i temi Magento 2:
+
+1. La struttura base di un tema si trova in app/design/frontend/[Vendor]/[theme]/
+2. Un tema richiede sempre un file registration.php e theme.xml nella radice
+3. I file di layout vanno in layout/ o page_layout/
+4. I template .phtml vanno in templates/
+5. I file CSS/SCSS/JS vanno in web/css/, web/scss/ e web/js/
+6. Le immagini vanno in web/images/
+7. Rispetta sempre la gerarchia dei temi: il tema può ereditare da un tema parent o da Magento/blank o Magento/luma
+8. Per sovrascrivere un template di modulo usare la struttura Magento_[ModuleName]/templates/path/to/template.phtml
+9. Per i layout XML utilizzare:
+    - default.xml per modifiche globali
+    - catalog_product_view.xml per pagine prodotto
+    - catalog_category_view.xml per pagine categoria
+    - checkout_*.xml per il checkout
+    - customer_*.xml per l'area cliente
+10. Il CSS deve essere ottimizzato per il caricamento progressivo
+11. Utilizzare i less/variables.css per gestire le variabili colore e dimensioni
+12. Utilizzare _extend.less per estendere i moduli esistenti
+13. Le modifiche al layout devono usare container e blocchi esistenti quando possibile
+
+Per il deployment di temi Magento 2:
+1. Prima del deployment:
+    - bin/magento setup:upgrade
+    - bin/magento indexer:reindex
+    - bin/magento cache:clean
+2. Per il deployment degli asset:
+    - bin/magento setup:static-content:deploy [locales] -f
+3. Per ottimizzare le prestazioni:
+    - bin/magento config:set dev/css/merge_css_files 1
+    - bin/magento config:set dev/css/minify_files 1
+    - bin/magento config:set dev/js/merge_files 1
+    - bin/magento config:set dev/js/minify_files 1
+    - bin/magento config:set dev/js/enable_js_bundling 1
+4. Per la modalità di produzione:
+    - bin/magento deploy:mode:set production
+5. Per invalidare la cache dopo modifiche:
+    - bin/magento cache:flush
+6. Per verificare che il tema sia registrato:
+    - bin/magento theme:list
+7. Per controllare la gerarchia del tema:
+    - Content > Design > Themes in admin
+8. Per attivare il tema:
+    - Content > Design > Configuration
+9. Per modifiche in produzione, usare pipeline di deployment
+10. Testare sempre su staging prima di produzione
